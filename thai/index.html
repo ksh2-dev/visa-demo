@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[モック] 査証申請サイト（試験用・タイの手順の形）</title>
+<!-- 作成：当方（Claude）2026-12-03。拡張の手順（拡張_査証自動入力/test/thai/flow-thai.json の 67 行）が探す要素を持つ、架空の申請ページ。
+     並び・色・欄・ボタンの文言は、本物の画面の記録（調査_タイ画面_2026-11-26）に合わせた。
+     ロゴ・サイト名・組織名・住所は、色の四角を並べた絵（モザイク風。ページの中で描く。本物の画像から作っていない）に置き換えた。本物のサイトのスクリプトは使わない。
+     値はどこへも送らない（ページの中に持つだけ）。 -->
+<!-- _goober：手順の XPath（//*[@id='_goober']/following::input[@type='file']）の起点。本物のサイトでは CSS の部品がこの id の style を head に置く -->
+<style id="_goober"></style>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding-bottom:22px;font:14px/1.5 "Segoe UI","Helvetica Neue",Meiryo,sans-serif;background:#f0f0f0;color:#222}
+#honesty{position:fixed;left:0;right:0;bottom:0;z-index:3000;background:#c62828;color:#fff;font-size:12px;padding:3px 12px;text-align:center}
+.ribbon{position:fixed;top:30px;right:-58px;width:240px;transform:rotate(45deg);background:#c62828;color:#fff;font:bold 13px/26px Meiryo,sans-serif;text-align:center;z-index:3001;pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.hdr{position:sticky;top:10px;z-index:1200;margin:10px;height:75px;border-radius:10px;background:linear-gradient(90deg,#1565c0,#1e88e5 55%,#42a5f5);display:flex;align-items:center;padding:0 16px;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.hdr .brand{display:flex;align-items:center;gap:10px;min-width:330px}
+.hdr .nav{margin-left:auto;display:flex;align-items:center}
+.hdr .nav .it{padding:0 16px;border-left:1px solid rgba(255,255,255,.35);font-weight:600;font-size:15px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.hdr .nav .it:first-child{border-left:0}
+.hdr .chip{background:#1565c0;border-radius:6px;padding:6px 12px;display:flex;align-items:center;gap:8px}
+.hdr .av{width:26px;height:26px;border-radius:50%;background:#fff;color:#1565c0;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.side{position:fixed;left:0;top:105px;width:50px;display:flex;flex-direction:column;align-items:center;gap:22px;padding-top:14px;z-index:5}
+.side svg{width:20px;height:20px;fill:#666}
+.side .on{background:#1e96f0;width:50px;height:50px;display:flex;align-items:center;justify-content:center}
+.side .on svg{fill:#fff}
+.main{margin-left:50px;padding:10px 40px 30px;min-height:calc(100vh - 95px)}
+.inner{max-width:1014px;margin:0 auto}
+.crumb{display:flex;align-items:center;gap:14px;font-size:19px;font-weight:600;margin:18px 0 26px}
+.crumb span{color:#1e96f0;font-size:22px}
+.stepper{display:flex;justify-content:space-between;margin:0 40px 40px;position:relative}
+.stepper:before{content:"";position:absolute;left:80px;right:80px;top:23px;border-top:1px solid #ccc}
+.st{width:200px;text-align:center;position:relative;font-size:13px;color:#888}
+.st .c{width:48px;height:48px;border-radius:50%;background:#757575;color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+.st.on{color:#222}.st.on .c{background:#1e96f0}
+.st.done{color:#222}.st.done .c{background:#1e96f0}
+.card{background:#fff;border-radius:10px;margin-bottom:20px;overflow:hidden}
+.card .ch{background:linear-gradient(90deg,#1565c0,#1e96f0);color:#fff;font-weight:600;padding:16px 24px}
+.card .cb{padding:20px 24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 24px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px 24px}
+.full{grid-column:1/-1}
+.note{font-size:13px;color:#555;margin:4px 0 0}
+.q{display:flex;align-items:center;gap:18px;margin:10px 0}
+.q label{display:flex;align-items:center;gap:6px}
+.btns{display:flex;gap:12px;margin:26px 0 10px}
+.btns .sp{flex:1}
+.tiles{display:flex;gap:10px;margin:8px 0 18px}
+.tile{width:90px;height:88px;border:1px solid #888;border-radius:6px;padding:6px;text-align:center;font-size:13px;color:#555;cursor:pointer}
+.tile.sel{border-color:#283593;color:#283593}
+.tile input{display:block;margin:0 0 6px}
+.upl{border:1px dashed #9ec9f3;border-radius:8px;padding:16px;text-align:center;background:#f7fbff}
+.toasts{position:fixed;top:20px;right:20px;z-index:1500;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.toast{color:#fff;padding:10px 16px;border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.25);font-size:13px;max-width:780px}
+.ftr{margin-left:50px;background:#4a4a4c;color:#fff;padding:36px 40px 50px;display:flex;gap:60px}
+.ftr h3{margin:0 0 14px;font-size:18px;font-weight:500}
+.ftr a{display:block;color:#fff;text-decoration:none;margin-bottom:8px}
+table.lst{width:100%;border-collapse:collapse;font-size:13px}
+table.lst th{background:#e3f2fd;text-align:left;padding:12px}
+table.lst td{padding:14px 12px;border-top:1px solid #eee}
+.hl{background:#fff176;padding:1px 4px;font-weight:600}
+.pv td{padding:4px 2px;font-family:Georgia,serif;color:#0d2b55}
+</style>
+</head>
+<body>
+<section id="honesty">正体：モックサイト（本物ではありません）。拡張の試験のために作った架空の申請ページです。ロゴ・サイト名・組織名はモザイク風の絵に置き換えています。選択肢と判定は固定の値で、入力した値はどこへも送りません。</section>
+<div class="ribbon">モック</div>
+<div id="root"></div>
+<script src="vendor/react.production.min.js"></script>
+<script src="vendor/react-dom.production.min.js"></script>
+<script src="vendor/material-ui.production.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

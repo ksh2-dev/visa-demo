@@ -1,0 +1,683 @@
+{
+ "items": [
+  {
+   "visaRequestId": 1001,
+   "seq": 1,
+   "status": "未申請",
+   "countryName": "タイ",
+   "visaTypeName": "Non-B（商用）",
+   "folderName": "20261207_MOCK_TARO",
+   "importedAt": "2026/12/07",
+   "applicationNumber": "",
+   "instructionDate": "",
+   "terminal": "",
+   "fileName": "質問票_MOCK_TARO.xlsx",
+   "errorMessage": "",
+   "questionnaire": [
+    [
+     "E-mail",
+     "mock.user@example.com"
+    ],
+    [
+     "Password",
+     "Mock-Pass-01"
+    ],
+    [
+     "Country/Territory of Passport/TD",
+     "Japan"
+    ],
+    [
+     "Current Location",
+     "Japan"
+    ],
+    [
+     "Apply at",
+     "Royal Thai Embassy, Tokyo"
+    ],
+    [
+     "Travel document type",
+     "Ordinary Passport / Travel Document"
+    ],
+    [
+     "Visa Type",
+     "Non-Immigrant Visa"
+    ],
+    [
+     "Purpose of Visit",
+     "Business visit"
+    ],
+    [
+     "Number of Entries",
+     "Single"
+    ],
+    [
+     "Title",
+     "Mr"
+    ],
+    [
+     "Sex",
+     "Male"
+    ],
+    [
+     "First name",
+     "TARO"
+    ],
+    [
+     "Family name",
+     "MOCK"
+    ],
+    [
+     "Contact No.",
+     "9012345678"
+    ],
+    [
+     "E-mail",
+     "mock.user@example.com"
+    ],
+    [
+     "Name of Company/Organization in Thailand",
+     "MOCK THAI CO., LTD."
+    ],
+    [
+     "Address",
+     "1 Mock Tower, Bangkok"
+    ],
+    [
+     "Nationality",
+     "Japan"
+    ],
+    [
+     "Nationality at birth",
+     "Japan"
+    ],
+    [
+     "Place of birth",
+     "Japan"
+    ],
+    [
+     "City of birth",
+     "TOKYO"
+    ],
+    [
+     "Date of Birth (Year)",
+     "1980"
+    ],
+    [
+     "Date of Birth (Month)",
+     "January"
+    ],
+    [
+     "Date of Birth (Day)",
+     "15"
+    ],
+    [
+     "Marital status",
+     "SINGLE"
+    ],
+    [
+     "Type of Travel Document",
+     "PASSPORT"
+    ],
+    [
+     "Travel Document No.",
+     "TZ0000001"
+    ],
+    [
+     "Place of issue",
+     "MINISTRY OF FOREIGN AFFAIRS"
+    ],
+    [
+     "Date of issue",
+     "01042022"
+    ],
+    [
+     "Date of expiry",
+     "01042032"
+    ],
+    [
+     "Home address",
+     "1-1-1 CHIYODA"
+    ],
+    [
+     "States / City",
+     "Tokyo"
+    ],
+    [
+     "City",
+     "Chiyoda-ku"
+    ],
+    [
+     "Occupation",
+     "Employee"
+    ],
+    [
+     "Company/Institute",
+     "MOCK CORPORATION"
+    ],
+    [
+     "Annual Income",
+     "40,001 - 60,000 US$"
+    ],
+    [
+     "Intended Date of Arrival",
+     "01032027"
+    ],
+    [
+     "Intended Date of Departure",
+     "10032027"
+    ],
+    [
+     "Last Port of Embarkation (Country / Territory)",
+     "Japan"
+    ],
+    [
+     "First Arrival Port in Thailand (City)",
+     "Suvarnabhumi International Airport - BKK"
+    ],
+    [
+     "Mode of transport",
+     "Schedule (Commercial)"
+    ],
+    [
+     "Flight No.",
+     "TG641"
+    ],
+    [
+     "Accommodation Name",
+     "MOCK HOTEL BANGKOK"
+    ],
+    [
+     "Street Address",
+     "1 MOCK ROAD"
+    ],
+    [
+     "滞在先 City",
+     "Bangkok"
+    ],
+    [
+     "District",
+     "Khet Pathum Wan"
+    ],
+    [
+     "Subdistrict",
+     "Lumphini"
+    ],
+    [
+     "Postal Code",
+     "10330"
+    ],
+    [
+     "滞在先 Contact No.",
+     "21234567"
+    ]
+   ],
+   "attachments": [
+    "TH_PASS_COPY",
+    "TH_PHOTO"
+   ],
+   "flowUrl": "data/flows/1001.json"
+  },
+  {
+   "visaRequestId": 1002,
+   "seq": 2,
+   "status": "未申請",
+   "countryName": "タイ",
+   "visaTypeName": "Non-B（商用）",
+   "folderName": "20261207_SAMPLE_HANAKO",
+   "importedAt": "2026/12/07",
+   "applicationNumber": "",
+   "instructionDate": "",
+   "terminal": "",
+   "fileName": "質問票_SAMPLE_HANAKO.xlsx",
+   "errorMessage": "",
+   "questionnaire": [
+    [
+     "E-mail",
+     "hanako.sample@example.com"
+    ],
+    [
+     "Password",
+     "Mock-Pass-01"
+    ],
+    [
+     "Country/Territory of Passport/TD",
+     "Japan"
+    ],
+    [
+     "Current Location",
+     "Japan"
+    ],
+    [
+     "Apply at",
+     "Royal Thai Embassy, Tokyo"
+    ],
+    [
+     "Travel document type",
+     "Ordinary Passport / Travel Document"
+    ],
+    [
+     "Visa Type",
+     "Non-Immigrant Visa"
+    ],
+    [
+     "Purpose of Visit",
+     "Business visit"
+    ],
+    [
+     "Number of Entries",
+     "Single"
+    ],
+    [
+     "Title",
+     "Mrs"
+    ],
+    [
+     "Sex",
+     "Female"
+    ],
+    [
+     "First name",
+     "HANAKO"
+    ],
+    [
+     "Family name",
+     "SAMPLE"
+    ],
+    [
+     "Contact No.",
+     "8023456789"
+    ],
+    [
+     "E-mail",
+     "hanako.sample@example.com"
+    ],
+    [
+     "Name of Company/Organization in Thailand",
+     "MOCK THAI CO., LTD."
+    ],
+    [
+     "Address",
+     "1 Mock Tower, Bangkok"
+    ],
+    [
+     "Nationality",
+     "Japan"
+    ],
+    [
+     "Nationality at birth",
+     "Japan"
+    ],
+    [
+     "Place of birth",
+     "Japan"
+    ],
+    [
+     "City of birth",
+     "OSAKA"
+    ],
+    [
+     "Date of Birth (Year)",
+     "1985"
+    ],
+    [
+     "Date of Birth (Month)",
+     "June"
+    ],
+    [
+     "Date of Birth (Day)",
+     "3"
+    ],
+    [
+     "Marital status",
+     "MARRIED"
+    ],
+    [
+     "Type of Travel Document",
+     "PASSPORT"
+    ],
+    [
+     "Travel Document No.",
+     "TZ0000002"
+    ],
+    [
+     "Place of issue",
+     "MINISTRY OF FOREIGN AFFAIRS"
+    ],
+    [
+     "Date of issue",
+     "01042022"
+    ],
+    [
+     "Date of expiry",
+     "01042032"
+    ],
+    [
+     "Home address",
+     "1-1-1 CHIYODA"
+    ],
+    [
+     "States / City",
+     "Tokyo"
+    ],
+    [
+     "City",
+     "Chiyoda-ku"
+    ],
+    [
+     "Occupation",
+     "Employee"
+    ],
+    [
+     "Company/Institute",
+     "MOCK CORPORATION"
+    ],
+    [
+     "Annual Income",
+     "40,001 - 60,000 US$"
+    ],
+    [
+     "Intended Date of Arrival",
+     "05042027"
+    ],
+    [
+     "Intended Date of Departure",
+     "12042027"
+    ],
+    [
+     "Last Port of Embarkation (Country / Territory)",
+     "Japan"
+    ],
+    [
+     "First Arrival Port in Thailand (City)",
+     "Suvarnabhumi International Airport - BKK"
+    ],
+    [
+     "Mode of transport",
+     "Schedule (Commercial)"
+    ],
+    [
+     "Flight No.",
+     "TG623"
+    ],
+    [
+     "Accommodation Name",
+     "MOCK HOTEL BANGKOK"
+    ],
+    [
+     "Street Address",
+     "1 MOCK ROAD"
+    ],
+    [
+     "滞在先 City",
+     "Bangkok"
+    ],
+    [
+     "District",
+     "Khet Pathum Wan"
+    ],
+    [
+     "Subdistrict",
+     "Lumphini"
+    ],
+    [
+     "Postal Code",
+     "10330"
+    ],
+    [
+     "滞在先 Contact No.",
+     "21234567"
+    ]
+   ],
+   "attachments": [
+    "TH_PASS_COPY",
+    "TH_PHOTO"
+   ],
+   "flowUrl": "data/flows/1002.json"
+  },
+  {
+   "visaRequestId": 1003,
+   "seq": 3,
+   "status": "未申請",
+   "countryName": "タイ",
+   "visaTypeName": "Non-B（商用）",
+   "folderName": "20261207_TEST_JIRO",
+   "importedAt": "2026/12/07",
+   "applicationNumber": "",
+   "instructionDate": "",
+   "terminal": "",
+   "fileName": "質問票_TEST_JIRO.xlsx",
+   "errorMessage": "",
+   "questionnaire": [
+    [
+     "E-mail",
+     "jiro.test@example.com"
+    ],
+    [
+     "Password",
+     "Mock-Pass-01"
+    ],
+    [
+     "Country/Territory of Passport/TD",
+     "Japan"
+    ],
+    [
+     "Current Location",
+     "Japan"
+    ],
+    [
+     "Apply at",
+     "Royal Thai Embassy, Tokyo"
+    ],
+    [
+     "Travel document type",
+     "Ordinary Passport / Travel Document"
+    ],
+    [
+     "Visa Type",
+     "Non-Immigrant Visa"
+    ],
+    [
+     "Purpose of Visit",
+     "Business visit"
+    ],
+    [
+     "Number of Entries",
+     "Single"
+    ],
+    [
+     "Title",
+     "Mr"
+    ],
+    [
+     "Sex",
+     "Male"
+    ],
+    [
+     "First name",
+     "JIRO"
+    ],
+    [
+     "Family name",
+     "TEST"
+    ],
+    [
+     "Contact No.",
+     "7034567890"
+    ],
+    [
+     "E-mail",
+     "jiro.test@example.com"
+    ],
+    [
+     "Name of Company/Organization in Thailand",
+     "MOCK THAI CO., LTD."
+    ],
+    [
+     "Address",
+     "1 Mock Tower, Bangkok"
+    ],
+    [
+     "Nationality",
+     "Japan"
+    ],
+    [
+     "Nationality at birth",
+     "Japan"
+    ],
+    [
+     "Place of birth",
+     "Japan"
+    ],
+    [
+     "City of birth",
+     "NAGOYA"
+    ],
+    [
+     "Date of Birth (Year)",
+     "1990"
+    ],
+    [
+     "Date of Birth (Month)",
+     "November"
+    ],
+    [
+     "Date of Birth (Day)",
+     "20"
+    ],
+    [
+     "Marital status",
+     "SINGLE"
+    ],
+    [
+     "Type of Travel Document",
+     "PASSPORT"
+    ],
+    [
+     "Travel Document No.",
+     "TZ0000003"
+    ],
+    [
+     "Place of issue",
+     "MINISTRY OF FOREIGN AFFAIRS"
+    ],
+    [
+     "Date of issue",
+     "01042022"
+    ],
+    [
+     "Date of expiry",
+     "01042032"
+    ],
+    [
+     "Home address",
+     "1-1-1 CHIYODA"
+    ],
+    [
+     "States / City",
+     "Tokyo"
+    ],
+    [
+     "City",
+     "Chiyoda-ku"
+    ],
+    [
+     "Occupation",
+     "Employee"
+    ],
+    [
+     "Company/Institute",
+     "MOCK CORPORATION"
+    ],
+    [
+     "Annual Income",
+     "40,001 - 60,000 US$"
+    ],
+    [
+     "Intended Date of Arrival",
+     "10052027"
+    ],
+    [
+     "Intended Date of Departure",
+     "20052027"
+    ],
+    [
+     "Last Port of Embarkation (Country / Territory)",
+     "Japan"
+    ],
+    [
+     "First Arrival Port in Thailand (City)",
+     "Suvarnabhumi International Airport - BKK"
+    ],
+    [
+     "Mode of transport",
+     "Schedule (Commercial)"
+    ],
+    [
+     "Flight No.",
+     "TG645"
+    ],
+    [
+     "Accommodation Name",
+     "MOCK HOTEL BANGKOK"
+    ],
+    [
+     "Street Address",
+     "1 MOCK ROAD"
+    ],
+    [
+     "滞在先 City",
+     "Bangkok"
+    ],
+    [
+     "District",
+     "Khet Pathum Wan"
+    ],
+    [
+     "Subdistrict",
+     "Lumphini"
+    ],
+    [
+     "Postal Code",
+     "10330"
+    ],
+    [
+     "滞在先 Contact No.",
+     "21234567"
+    ]
+   ],
+   "attachments": [
+    "TH_PASS_COPY",
+    "TH_PHOTO"
+   ],
+   "flowUrl": "data/flows/1003.json"
+  },
+  {
+   "visaRequestId": 1004,
+   "seq": 4,
+   "status": "申請済",
+   "countryName": "タイ",
+   "visaTypeName": "Non-B（商用）",
+   "folderName": "20261204_MOCK_ICHIRO",
+   "importedAt": "2026/12/04",
+   "applicationNumber": "MOCK000000",
+   "instructionDate": "2026/12/04",
+   "terminal": "MOCK-PC01",
+   "fileName": "質問票_MOCK_ICHIRO.xlsx",
+   "errorMessage": ""
+  },
+  {
+   "visaRequestId": 1005,
+   "seq": 5,
+   "status": "エラー",
+   "countryName": "タイ",
+   "visaTypeName": "Non-B（商用）",
+   "folderName": "20261204_MOCK_SABURO",
+   "importedAt": "2026/12/04",
+   "applicationNumber": "",
+   "instructionDate": "2026/12/04",
+   "terminal": "MOCK-PC01",
+   "fileName": "質問票_MOCK_SABURO.xlsx",
+   "errorMessage": "★対象フロー情報【visa_flow_id：5、visa_flow_seq：37、action_major：3、action_middle：3、action_minor：1】★エラーメッセージ【NoSuchElementException: 要素が見つからない（架空の例）】"
+  }
+ ]
+}
