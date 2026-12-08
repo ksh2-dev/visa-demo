@@ -111,6 +111,13 @@ tr:nth-child(even) td{background:#faf7f2}
   <div class="bf"><button id="stsYes">はい</button><button id="stsNo">いいえ</button></div>
 </div></div>
 
+<!-- 拡張が入っていないときの知らせ（2026-12-08 依頼者「申請できないようにガード。Edge なら拡張の URL へ誘導」） -->
+<div class="modal" id="mNoExt"><div class="box">
+  <div class="bh">申請指示できません</div>
+  <div class="bb" id="noExtMsg"></div>
+  <div class="bf"><button id="noExtClose">閉じる</button></div>
+</div></div>
+
 <!-- 申請ファイル（質問票）の中身 -->
 <div class="modal" id="mFile"><div class="box">
   <div class="bh" id="fTitle">申請ファイル</div>
@@ -145,10 +152,26 @@ function render() {
 }
 const byId = (id) => rows.find((r) => String(r.visaRequestId) === String(id));
 
+// 2026-12-08 拡張が入っていなければ申請指示させない（状態を「申請指示」に進めると、後から拡張を入れても始まらないため）。
+//   Edge ならストアのページへのリンクを出す。ほかのブラウザ（Chrome など）は Edge のストアから入れられないので、Edge で開くよう案内する
+const STORE_URL = 'https://microsoftedge.microsoft.com/addons/detail/fdeipialmhpkacaoplolfkkkoiapjgee';
+const isEdge = /\bEdg\//.test(navigator.userAgent);
+const extState = () => $('ext-status').getAttribute('data-ext') || 'none'; // on＝入っている／stale＝入れ直された／none＝入っていない
+function noExtHtml() {
+  if (extState() === 'stale') return '拡張が入れ直されました。このページを再読み込み（F5）してから、もう一度［申請指示］を押してください。';
+  return '自動入力の拡張が入っていないため、申請指示できません（状態は「未申請」のままです）。<br><br>' +
+    (isEdge
+      ? '<a href="' + STORE_URL + '" target="_blank" rel="noopener">拡張「査証申請 自動入力（デモ）」をストアで入れる</a><br>入れたら、このページを再読み込み（F5）してから、もう一度［申請指示］を押してください。'
+      : 'この拡張は Microsoft Edge 用です（Chrome 用はまだありません）。このページを Edge で開き、次のページから拡張を入れてください。<br><span style="user-select:all;font-size:12px">' + STORE_URL + '</span>');
+}
+if (extState() === 'none') $('ext-status').innerHTML = '拡張：入っていません（自動入力は始まりません）<br>' + (isEdge ? '<a href="' + STORE_URL + '" target="_blank" rel="noopener">ストアで拡張を入れる</a>（入れたら F5）' : 'Microsoft Edge で開いてください（拡張は Edge 用）');
+$('noExtClose').onclick = () => $('mNoExt').classList.remove('on');
+
 let pending = null;
 $('rows').addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b) return;
+  if (b.dataset.id && extState() !== 'on') { $('noExtMsg').innerHTML = noExtHtml(); $('mNoExt').classList.add('on'); return; }
   if (b.dataset.id) {
     const r = byId(b.dataset.id);
     pending = r;
@@ -166,10 +189,11 @@ $('rows').addEventListener('click', (e) => {
 $('cfNo').onclick = () => { pending = null; $('mConfirm').classList.remove('on'); };
 $('cfYes').onclick = () => {
   const r = pending; pending = null; $('mConfirm').classList.remove('on');
+  // 確認のダイアログを開いている間に拡張が外れた場合も、状態を進めない
+  if (extState() !== 'on') { $('noExtMsg').innerHTML = noExtHtml(); $('mNoExt').classList.add('on'); return; }
   VisaApi.instruct(r.visaRequestId, 'このブラウザ');
-  // 拡張へ：申請 ID と、窓の扱い・待ちの選択を渡す。拡張が入っていなければ何も起きない
+  // 拡張へ：申請 ID と、ダイアログの扱い・待ちの選択を渡す
   $('visa-start').textContent = JSON.stringify({ id: r.visaRequestId, opts: { alert: 'ok', confirm: 'ok', wait: $('optWait').value }, at: Date.now() });
-  if ($('ext-status').getAttribute('data-ext') !== 'on') $('ext-status').textContent = '拡張が入っていないため、自動入力は始まりません（申請 ' + r.visaRequestId + ' は「申請指示」のまま）';
 };
 $('fClose').onclick = () => $('mFile').classList.remove('on');
 // 2026-12-07 STS変更：エラーの行などを「未申請」に戻して、もう一度申請指示できるようにする（依頼者「もう申請指示できない。まずくない？」）
