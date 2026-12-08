@@ -12,7 +12,7 @@
   const { useState, useEffect, useRef } = React;
   const theme = M.createTheme({ palette: { primary: { main: '#1e96f0' } }, typography: { fontFamily: '"Segoe UI","Helvetica Neue",Meiryo,sans-serif' } });
 
-  const state = { page: 'signin', values: {}, files: {}, log: [] };
+  const state = { page: 'signin', values: {}, files: {}, fileUrls: {}, log: [] }; // fileUrls：選んだファイルの中身（目のボタンのプレビュー用。2026-12-08）
   window.__mockState = state;
   const record = (k, v) => { state.values[k] = v; state.log.push(new Date().toISOString() + ' ' + k + '=' + v); };
 
@@ -266,7 +266,7 @@
       h('div', { className: 'upl', style: { position: 'relative' } }, h('div', { style: { color: '#1e96f0', fontWeight: 600 } }, 'browse'), h('div', { className: 'note' }, state.files[k] ? '✓ ' + state.files[k] : '(.JPG, .JPEG Limit Size is 3 MB)'),
         // 本物と同じく、ファイルの欄は枠の上に透明で重ねる（押すと選ぶ窓が開く）
         h('input', { type: 'file', accept: '.jpg,.jpeg', style: { position: 'absolute', inset: 0, opacity: 0, cursor: 'pointer' }, onChange: (e) => {
-          const x = e.target.files[0]; state.files[k] = x ? x.name : ''; setTick((t) => t + 1); record(k, x ? x.name + '（' + x.size + ' バイト）' : '');
+          const x = e.target.files[0]; state.files[k] = x ? x.name : ''; if (state.fileUrls[k]) URL.revokeObjectURL(state.fileUrls[k]); state.fileUrls[k] = x ? URL.createObjectURL(x) : null; setTick((t) => t + 1); record(k, x ? x.name + '（' + x.size + ' バイト）' : '');
           if (x && k === 'passportBioPage') toast('#ff9800', 'Biodata Page of travel document — We are unable to retrieve data from the MRZ. Please enter your travel document\'s biographic information manually.');
           if (x && k === 'photo') toast('#43a047', '✓ The photograph quality meets the ICAO standard');
         } })));
@@ -363,16 +363,26 @@
   function Step4(p) {
     const [dlg, setDlg] = useState(null); // 'preview' → 'declare' → 'created'
     const [hl, setHl] = useState(false);
+    // 2026-12-08 目のボタン：本物（index-5NpRIQAM.js）と同じ動き。ファイルがあるときだけ出し、押すと「Supporting Documents Preview」を開く。
+    //   pdf は iframe（高さ 500）、jpg・jpeg・png は img。中身が取れないときは「Cannot preview this document」。本物はサーバーから取り直すが、モックは選んだファイルをそのまま見せる
+    const [pv, setPv] = useState(null);
+    const openPv = (k) => { const url = state.fileUrls[k]; const ext = (state.files[k] || '').split('.').pop().toLowerCase(); if (!url) { toast('#d32f2f', 'Cannot preview this document'); return; } setPv({ url, ext }); };
     const v = state.values;
     const row = (k, val, mark) => h('tr', { key: k }, h('td', null, h('span', { className: mark && hl ? 'hl' : '' }, k + ':')), h('td', null, h('span', { className: mark && hl ? 'hl' : '' }, val || '-')));
     const dob = [v.birthDay, (v.birthMonth || '').slice(0, 3), v.birthYear].filter(Boolean).join(' ');
     const fileRow = (n, title, k) => h('div', { className: 'card', style: { padding: '14px 14px', marginBottom: 12 } }, h('div', { style: { marginBottom: 8 } }, n + '. ' + title, h('span', { style: { color: '#d32f2f' } }, '*')),
-      h('div', { style: { display: 'flex', gap: 8 } }, h('div', { style: { flex: 1, background: '#e8eef6', borderRadius: 4, padding: '12px 10px', color: '#555' } }, state.files[k] || ''), h('div', { style: { border: '1px solid #ccc', borderRadius: 4, padding: 10 } }, svg(ic.eye))));
+      h('div', { style: { display: 'flex', gap: 8 } }, h('div', { style: { flex: 1, background: '#e8eef6', borderRadius: 4, padding: '12px 10px', color: '#555' } }, state.files[k] || ''), state.files[k] ? h(M.Button, { variant: 'outlined', size: 'small', onClick: () => openPv(k), title: 'Preview', sx: { minWidth: 44, height: 46, borderColor: '#e0e0e0', color: '#555' } }, svg(ic.eye)) : null));
     return Frame({ n: 4 },
       h('div', { style: { display: 'flex', alignItems: 'baseline' } }, h('div', { style: { fontSize: 19, fontWeight: 600, flex: 1, marginBottom: 14 } }, 'Support Document'), h('span', { className: 'note' }, '(.JPG .JPEG .PDF file, Limit Size is 3 MB)')),
       fileRow(1, 'Biodata page of Passport or Travel Document', 'passportBioPage'),
       fileRow(2, 'Photograph (taken within the last six months)', 'photo'),
       h('div', { className: 'btns' }, Btn('Back', () => p.go('step3'), 'back'), h('div', { className: 'sp' }), Btn('Save', saved, 'save'), Btn('Done', () => setDlg('preview'))),
+      h(M.Dialog, { open: !!pv, onClose: () => setPv(null), maxWidth: 'md', fullWidth: true },
+        h(M.DialogTitle, { style: { fontWeight: 700 } }, 'Supporting Documents Preview'),
+        h(M.DialogContent, { style: { textAlign: 'center', padding: 16, overflowX: 'hidden' } },
+          pv && pv.ext === 'pdf' ? h('iframe', { src: pv.url, title: 'Document preview', style: { height: 500, width: '100%', border: 'none' } }) : null,
+          pv && ['jpg', 'jpeg', 'png'].includes(pv.ext) ? h('img', { src: pv.url, alt: 'Document preview', style: { maxWidth: '100%', height: 'auto' } }) : null),
+        h(M.DialogActions, { style: { padding: '0 24px 16px' } }, h(M.Button, { variant: 'contained', onClick: () => setPv(null), sx: { textTransform: 'none', fontWeight: 600 } }, 'Close'))),
       // 確認（PREVIEW）：Confirm の 1 回目は名前と旅券番号を目立たせる。2 回目で申告の窓を開く（本物の動き）
       h(M.Dialog, { open: dlg === 'preview', maxWidth: 'md', fullWidth: true, PaperProps: { style: { border: '2px solid #d32f2f', borderRadius: 8 } } },
         h('div', { style: { background: 'linear-gradient(90deg,#b71c1c,#d32f2f)', color: '#fff', fontWeight: 700, fontSize: 24, textAlign: 'center', padding: '14px 20px', lineHeight: 1.4 } },
