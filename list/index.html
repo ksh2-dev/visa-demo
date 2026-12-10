@@ -80,6 +80,17 @@
   #honesty { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3000; background: #c62828; color: #fff; font-size: 12px; padding: 4px 12px; text-align: center; }
   .ribbon { position: fixed; top: 24px; right: -60px; width: 240px; transform: rotate(45deg); background: #c62828; color: #fff; font: bold 13px/26px Meiryo, sans-serif; text-align: center; z-index: 3001; pointer-events: none; }
   #visa-start { display: none; }
+  .muted { color: #6b7280; font-size: 12px; }
+  .form-grid { display: grid; grid-template-columns: 150px 1fr; gap: 12px 14px; align-items: center; max-width: 780px; }
+  .form-grid .k { font-weight: 700; color: #374151; }
+  .req-mark { color: #b91c1c; font-size: 12px; margin-left: 4px; }
+  table.docs { border-collapse: collapse; width: 100%; max-width: 980px; margin-top: 6px; font-size: 14px; }
+  table.docs th, table.docs td { border: 1px solid #e1e6ec; padding: 9px 10px; text-align: left; }
+  table.docs th { background: #f3f6f9; }
+  .drop { border: 1px dashed #94a3b8; border-radius: 4px; padding: 6px 10px; color: #6b7280; background: #f8fafc; }
+  .drop.over { border-color: #2563eb; background: #eff6ff; }
+  .upfile small { color: #6b7280; margin-left: 6px; }
+  .logbox { font-family: Consolas, "MS Gothic", monospace; font-size: 12px; white-space: pre-wrap; max-height: 60vh; overflow: auto; min-width: 640px; }
 </style>
 </head>
 <body>
@@ -93,10 +104,13 @@
     <a href="#" class="on">査証申請管理</a>
     <div class="grp">▾ 管理</div>
     <a href="#" data-nodemo="アカウント追加・変更">アカウント追加・変更</a>
+    <div class="grp">▾ デモ</div>
+    <a href="#" id="navLog">API の記録</a>
     <div class="ext"><b>ブラウザ拡張（自動入力）</b><div id="ext-status">拡張：入っていません（この画面は見られますが、自動入力は始まりません）</div></div>
   </nav>
 
   <main class="main">
+    <section id="listView">
     <div class="ptitle"><h1>査証申請管理</h1><button class="btn" data-nodemo="閉じる">閉じる</button></div>
 
     <div class="card">
@@ -129,9 +143,9 @@
         <div class="toolbar">
           <span class="count" id="count"></span>
           <span style="width:18px"></span>
-          <button class="btn" data-nodemo="エクスポート">エクスポート</button>
+          <button class="btn" id="btnExport">エクスポート</button>
           <button class="btn" id="btnSts">STS変更</button>
-          <button class="btn outp" data-nodemo="書類アップロード">書類アップロード</button>
+          <button class="btn outp" id="btnUpload">書類アップロード</button>
         </div>
       </div>
       <div class="card-b gridwrap" style="padding:10px 12px">
@@ -148,6 +162,36 @@
         </table>
       </div>
     </div>
+    </section>
+
+    <!-- 書類アップロード画面（画面モックの uploadView と同じ構成。選んだファイルはこの画面の中だけで扱い、どこへも送らない） -->
+    <section id="uploadView" class="hidden">
+      <div class="ptitle"><h1>査証申請管理</h1><button class="btn" data-nodemo="閉じる">閉じる</button></div>
+      <div class="card" style="max-width:1040px">
+        <div class="card-h"><span>書類アップロード</span></div>
+        <div class="card-b">
+          <div class="form-grid">
+            <span class="k">対象国<span class="req-mark">必須</span></span>
+            <select id="upCountry" style="width:200px"></select>
+            <span class="k">査証種別<span class="req-mark">必須</span></span>
+            <select id="upVisa" style="width:200px" disabled><option></option></select>
+            <span class="k">フォルダ名<span class="req-mark">必須</span></span>
+            <input type="text" id="upFolder" style="width:420px">
+          </div>
+          <div style="margin-top:20px;font-weight:700">必要な書類</div>
+          <div class="muted" style="margin:2px 0 4px">査証種別を選択すると、その種別に必要な書類を表示します。書類ごとに 1 ファイルを選択してください（この欄へのドラッグ＆ドロップでも選択できます）。デモでは、選んだファイルはこの画面の中だけで扱い、どこへも送りません。</div>
+          <table class="docs">
+            <colgroup><col style="width:180px"><col><col style="width:200px"></colgroup>
+            <thead><tr><th>書類</th><th>ファイル</th><th>操作</th></tr></thead>
+            <tbody id="docRows"></tbody>
+          </table>
+          <div class="toolbar" style="margin-top:20px">
+            <button class="btn pri" id="btnRegist">登録</button>
+            <button class="btn" id="btnBack">戻る</button>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 </div>
 
@@ -158,6 +202,7 @@
 <div id="visa-start"></div>
 <!-- 疑似 API の記録（画面には表示しない。試験のプログラム verify-list.js が読む） -->
 <pre id="apilog" hidden></pre>
+<input type="file" id="filePick" hidden>
 
 <script src="api.js"></script>
 <script>
@@ -180,12 +225,13 @@ const fmt = (d) => d.getFullYear() + '/' + String(d.getMonth() + 1).padStart(2, 
 const parse = (s) => { const m = /^(\d{4})\/(\d{1,2})\/(\d{1,2})$/.exec(String(s).trim()); if (!m) return null; const d = new Date(+m[1], +m[2] - 1, +m[3]); return d.getMonth() === +m[2] - 1 ? d : null; };
 
 // ---- メッセージ（設計書 3.11） ----
+const picked = {}; // 閉じる前の窓の選択（id → 値）
 function closeDlg() { $('layer').innerHTML = ''; }
 function dialog(title, body, buttons, { x = true } = {}) {
   return new Promise((resolve) => {
     $('layer').innerHTML = '<div class="mask"><div class="dlg"><div class="dlg-h"><span>' + esc(title) + '</span>' + (x ? '<button class="x" data-r="">×</button>' : '') + '</div>' +
       '<div class="dlg-b">' + body + '</div><div class="dlg-f">' + buttons.map((b, i) => '<button class="btn ' + (i === 0 ? 'pri' : '') + '" data-r="' + esc(b) + '">' + esc(b) + '</button>').join('') + '</div></div></div>';
-    $('layer').querySelectorAll('[data-r]').forEach((b) => b.addEventListener('click', () => { const r = b.dataset.r; closeDlg(); resolve(r); }));
+    $('layer').querySelectorAll('[data-r]').forEach((b) => b.addEventListener('click', () => { const r = b.dataset.r; $('layer').querySelectorAll('select[id],input[id]').forEach((x) => (picked[x.id] = x.value)); closeDlg(); resolve(r); }));
   });
 }
 const message = (title, text) => dialog(title, esc(text), ['OK']);
@@ -279,14 +325,16 @@ $('rows').addEventListener('click', async (e) => {
   if (!b.dataset.id) return;
   if (extState() !== 'on') { dialog('申請指示', noExtHtml(), ['閉じる']); return; }
   const r = rows.find((x) => String(x.visaRequestId) === b.dataset.id);
-  const ans = await dialog('申請指示', '以下査証申請指示を行います。宜しいでしょうか。<div class="kv" id="cfInfo">フォルダ名：' + esc(r.folderName) + '<br>対象国　：' + esc(r.countryName) + '<br>査証種別：' + esc(r.visaTypeName) + '</div>', ['はい', 'いいえ']);
+  const ans = await dialog('申請指示', '以下査証申請指示を行います。宜しいでしょうか。<div class="kv" id="cfInfo">フォルダ名：' + esc(r.folderName) + '<br>対象国　：' + esc(r.countryName) + '<br>査証種別：' + esc(r.visaTypeName) + '</div>' +
+    '<div class="kv" style="margin-top:14px;padding-top:10px;border-top:1px dashed #cbd5e1"><b>デモ：</b>入力の速さ <select id="optWait"><option value="flow">手順のとおり（1 操作ごとに登録した秒数）</option><option value="short">短く（1 秒の間隔を 0.2 秒に）</option></select>' +
+    '<div class="muted" id="waitSum" style="margin-top:4px">' + esc(await waitSum(r)) + '</div></div>', ['はい', 'いいえ']);
   if (ans !== 'はい') return;
   if (extState() !== 'on') { dialog('申請指示', noExtHtml(), ['閉じる']); return; }
   running = r.visaRequestId;
   progress();
   VisaApi.instruct(r.visaRequestId, 'このブラウザ'); // ステータスを処理中に、申請指示日付と端末を記録（3.9（2））
   reload();
-  $('visa-start').textContent = JSON.stringify({ id: r.visaRequestId, opts: { alert: 'ok', confirm: 'ok', wait: 'flow' }, at: Date.now() }); // 3.9（3）
+  $('visa-start').textContent = JSON.stringify({ id: r.visaRequestId, opts: { alert: 'ok', confirm: 'ok', wait: picked.optWait || 'flow' }, at: Date.now() }); // 3.9（3）
 });
 VisaApi.onChange(() => {
   if (running != null) { const r = rows.find((x) => x.visaRequestId === running); if (r && r.status !== '処理中') { finish(); return; } }
@@ -304,7 +352,7 @@ $('btnSts').addEventListener('click', async () => {
     const ans = await dialog('STS変更', '<div style="display:flex;gap:12px;align-items:center"><b>ステータス</b><select id="stsSel" style="width:220px"><option></option>' + STS_TO.map((s) => '<option>' + s + '</option>').join('') + '</select></div>' +
       (err ? '<div class="inline-err">※ステータスを選択してください。</div>' : ''), ['更新', 'キャンセル']);
     if (ans !== '更新') return;
-    to = window.__stsPicked || ''; window.__stsPicked = '';
+    to = picked.stsSel || '';
     if (to) break;
     err = true;
   }
@@ -312,11 +360,68 @@ $('btnSts').addEventListener('click', async () => {
   VisaApi.changeStatus(ids, to);
   await message('STS変更', '更新処理が完了しました。');
 });
-// STS変更の画面の選択を、閉じる前に拾う（dialog は閉じると中身を消すため）
-document.addEventListener('change', (e) => { if (e.target.id === 'stsSel') window.__stsPicked = e.target.value; });
 
 const logLines = [];
 VisaApi.onLog((s) => { logLines.push(new Date().toLocaleTimeString('ja-JP') + ' ' + s); $('apilog').textContent = logLines.slice(-50).join('\n'); });
+
+// ---- デモ：入力の速さの目安（手順の各行の待ち秒数の合計） ----
+const sumCache = {};
+async function waitSum(r) {
+  if (!r.flowUrl) return '';
+  try {
+    if (!sumCache[r.flowUrl]) sumCache[r.flowUrl] = (await (await fetch(r.flowUrl)).json()).visaFlowDetails || [];
+    const sec = sumCache[r.flowUrl].map((x) => +x.waitingTime || 0);
+    return sumCache[r.flowUrl].length + ' 操作。待ちの合計：手順のとおり ' + sec.reduce((a, b) => a + b, 0) + ' 秒／短く 約 ' + Math.round(sec.reduce((a, b) => a + (b === 1 ? 0.2 : b), 0)) + ' 秒（入力そのものの時間と、人が押す所は含まない）';
+  } catch (e) { return '手順を読めない：' + e.message; }
+}
+
+// ---- デモ：API の記録（左のメニュー） ----
+$('navLog').addEventListener('click', (e) => { e.preventDefault(); dialog('API の記録（疑似 API。新しい順）', '<div class="logbox">' + esc(logLines.slice().reverse().join('\n') || 'まだ記録はありません') + '</div>', ['閉じる']); });
+
+// ---- エクスポート：表示中の行を CSV でダウンロード（どこへも送らない） ----
+$('btnExport').addEventListener('click', async () => {
+  if (!shown.length) { await message('エクスポート', '該当のデータが存在していません。'); return; }
+  const head = ['SEQ', 'ステータス', '対象国', '査証種別', 'フォルダ名', '取込日付', '申請番号', '申請指示日付', '申請指示端末', '申請ファイル', 'エラー内容'];
+  const q = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  const body = shown.map((r, i) => [i + 1, r.status, r.countryName, r.visaTypeName, r.folderName, r.importedAt, r.applicationNumber, r.instructionDate, r.terminal, r.fileName, r.errorMessage].map(q).join(','));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + [head.map(q).join(',')].concat(body).join('\r\n')], { type: 'text/csv' }));
+  a.download = '査証申請一覧_' + fmt(new Date()).replace(/\//g, '') + '.csv';
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+
+// ---- 書類アップロード（画面モックの画面。選んだファイルは画面の中だけ） ----
+const DOCS = ['質問票', 'パスポートコピー', '写真'];
+let upFiles = {}; let pickFor = '';
+function showView(up) { $('listView').classList.toggle('hidden', up); $('uploadView').classList.toggle('hidden', !up); }
+function renderDocs() {
+  if (!$('upVisa').value) { $('docRows').innerHTML = '<tr><td colspan="3" class="muted">査証種別を選択してください</td></tr>'; return; }
+  $('docRows').innerHTML = DOCS.map((d) => { const f = upFiles[d];
+    const cell = f ? '<span class="upfile">' + esc(f.name) + '<small>' + Math.max(1, Math.round(f.size / 1024)) + ' KB</small></span>' : '<div class="drop" data-drop="' + d + '">ファイル未選択</div>';
+    const ops = f ? '<button class="btn sm" data-pick="' + d + '">変更</button> <button class="btn sm" data-del="' + d + '">削除</button>' : '<button class="btn sm outp" data-pick="' + d + '">ファイルを選択</button>';
+    return '<tr><td><b>' + d + '</b></td><td>' + cell + '</td><td>' + ops + '</td></tr>'; }).join('');
+}
+function upSetCountry(c) { $('upCountry').value = c; $('upVisa').innerHTML = '<option></option>' + (VISA[c] || []).map((x) => '<option>' + esc(x) + '</option>').join(''); $('upVisa').disabled = !c; renderDocs(); }
+$('btnUpload').addEventListener('click', () => { $('upCountry').innerHTML = $('country').innerHTML; upSetCountry(''); $('upFolder').value = ''; upFiles = {}; renderDocs(); showView(true); });
+$('upCountry').addEventListener('change', () => upSetCountry($('upCountry').value));
+$('upVisa').addEventListener('change', renderDocs);
+$('btnBack').addEventListener('click', () => showView(false));
+$('docRows').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.del) { delete upFiles[b.dataset.del]; renderDocs(); } if (b.dataset.pick) { pickFor = b.dataset.pick; $('filePick').value = ''; $('filePick').click(); } });
+$('filePick').addEventListener('change', () => { const f = $('filePick').files[0]; if (f) { upFiles[pickFor] = f; renderDocs(); } });
+$('docRows').addEventListener('dragover', (e) => { const d = e.target.closest('[data-drop]'); if (d) { e.preventDefault(); d.classList.add('over'); } });
+$('docRows').addEventListener('dragleave', (e) => { const d = e.target.closest('[data-drop]'); if (d) d.classList.remove('over'); });
+$('docRows').addEventListener('drop', (e) => { const d = e.target.closest('[data-drop]'); if (!d) return; e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) { upFiles[d.dataset.drop] = f; renderDocs(); } });
+$('btnRegist').addEventListener('click', async () => {
+  const c = $('upCountry').value, v = $('upVisa').value, f = $('upFolder').value.trim();
+  if (!c || !v || !f) { await message('書類アップロード', '必須項目を入力してください。'); return; }
+  const miss = DOCS.filter((d) => !upFiles[d]);
+  if (miss.length) { await message('書類アップロード', '書類が選択されていません：' + miss.join('、')); return; }
+  if ((await dialog('書類アップロード', '以下の内容で申請を登録します。宜しいでしょうか。<div class="kv">フォルダ名：' + esc(f) + '<br>対象国　：' + esc(c) + '<br>査証種別：' + esc(v) + '</div>', ['はい', 'いいえ'])) !== 'はい') return;
+  const id = Math.max(...rows.map((x) => x.visaRequestId)) + 1;
+  rows.push({ visaRequestId: id, seq: rows.length + 1, status: '未申請', countryName: c, visaTypeName: v, folderName: f, importedAt: fmt(new Date()), applicationNumber: '', instructionDate: '', terminal: '', fileName: upFiles['質問票'].name, errorMessage: '', flowUrl: '' });
+  await message('書類アップロード', '登録しました。\nデモでは、登録した申請は画面の中にだけあり、再読み込み（F5）で消えます。質問票の中身は読まないため、この申請の申請指示はエラーになります。');
+  showView(false); search('検索');
+});
 
 // ---- 起動 ----
 VisaApi.list().then((r) => {
