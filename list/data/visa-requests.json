@@ -678,6 +678,36 @@
    "terminal": "MOCK-PC01",
    "fileName": "質問票_MOCK_SABURO.xlsx",
    "errorMessage": "★対象フロー情報【visa_flow_id：5、visa_flow_seq：37、action_major：3、action_middle：3、action_minor：1】★エラーメッセージ【NoSuchElementException: 要素が見つからない（架空の例）】"
+  },
+  {
+   "visaRequestId": 1006,
+   "seq": 6,
+   "status": "未申請",
+   "countryName": "インド",
+   "visaTypeName": "e-Business",
+   "folderName": "20261207_MOCK_SHIRO",
+   "importedAt": "2026/12/07",
+   "applicationNumber": "",
+   "instructionDate": "",
+   "terminal": "",
+   "fileName": "質問票_MOCK_SHIRO.xlsx",
+   "errorMessage": "",
+   "flowUrl": "data/flows/1006.json"
+  },
+  {
+   "visaRequestId": 1007,
+   "seq": 7,
+   "status": "未申請",
+   "countryName": "アメリカ",
+   "visaTypeName": "ESTA",
+   "folderName": "20261207_MOCK_GORO",
+   "importedAt": "2026/12/07",
+   "applicationNumber": "",
+   "instructionDate": "",
+   "terminal": "",
+   "fileName": "質問票_MOCK_GORO.xlsx",
+   "errorMessage": "",
+   "flowUrl": "data/flows/1007.json"
   }
  ]
 }

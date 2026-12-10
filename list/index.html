@@ -3,237 +3,328 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>[モック] 査証申請一覧（デモ用）</title>
-<!-- 作成：当方（Claude）2026-12-07。現行の査証申請管理アプリ（WPF：AutoVisaControlView.xaml・.xaml.cs）の申請一覧と同じ列・同じ動き。
-     列：AutoVisaControlView.xaml.cs の columnHeaders。申請指示ボタンは SEQ の右（dateGirdApplictionBtnIndex = 1）で、ステータスが「未申請」の行だけに出る。
-     確認の文言：AutoVisaControlView.xaml の申請指示の窓。色：App.config の WindowBackground・SreachButtonBackground。
-     違い：現行は「はい」で VisaAutoRegistBatch.exe（Python）を起動する。ここでは拡張に申請 ID を渡す（#visa-start）。
-     疑似 API：api.js。一覧の画面が呼ぶ 2 つと、拡張が呼ぶ 3 つ（拡張 → このページ → api.js）に、現行の API と同じパス・同じ形で答える。
-       本番では api.js を、本物の API に問い合わせる版に差し替える。一覧の画面と拡張は変えない。
-     「申請済」の表示名は共通コードの名前を確かめていない（applied の名前。ソース・設計書に無い）。
+<title>[モック] 査証申請管理（デモ用）</title>
+<!-- 2026-12-10 作り直し：当方（Claude）。見た目と動きは、石川さんの「概要設計書 査証申請管理（Web 化）第 1 版 2026-12-07」と、
+     その画面モック（SPO「成果物サンプル/画面モック/index.html」）に合わせた。CSS と画面の構成は画面モックから写した。
+     設計書のとおりにしたもの：検索条件（取込日付・対象国・査証種別・申請番号・ステータス）、起動直後は一覧が空（4 章 No.1）、
+       チェック M1〜M4、STS変更（M5〜M8・M11。変更できるのは未申請・エラー・却下）、申請指示（M12 の確認 → 処理中の表示。最小化と ×）、
+       自動入力が終わったら処理中の表示を閉じて一覧を描き直す（3.9（4））。
+     設計書と違うもの（デモの都合）：対象国にタイを足した（ブラウザ拡張がタイの申請書（モック）でだけ動くため）／取込日付は、見本のデータを今日に寄せる（api.js）／
+       書類アップロード・エクスポート・閉じるは動かさない／申請指示端末は「このブラウザ」（設計書 7 章 No.16 が未決）／
+       拡張が入っていないときは、申請指示を止めてストアへのリンクを出す（設計書 7 章 No.15 への当方の案）。
+     拡張との約束（変えない）：#visa-start に { id, opts } を書くと拡張が始める／#ext-status に拡張が状態を書く／api.js が postMessage で答える。
      申請者・質問票・申請番号はすべて架空。値はどこへも送らない。 -->
 <style>
-*{box-sizing:border-box}
-body{margin:0;padding-bottom:26px;font:14px/1.5 "Segoe UI",Meiryo,sans-serif;background:#ECE6DC;color:#3F342D}
-#honesty{position:fixed;left:0;right:0;bottom:0;z-index:3000;background:#c62828;color:#fff;font-size:13px;padding:4px 12px;text-align:center}
-.ribbon{position:fixed;top:24px;right:-60px;width:240px;transform:rotate(45deg);background:#c62828;color:#fff;font:bold 13px/26px Meiryo,sans-serif;text-align:center;z-index:3001;pointer-events:none}
-header{background:#fff;display:flex;align-items:center;gap:10px;padding:10px 110px 10px 18px;border-bottom:1px solid #d8cfc0}
-header h1{font-size:20px;margin:0 auto 0 0}
-button{font:inherit;cursor:pointer}
-.btn{background:#BFA06B;color:#fff;border:1px solid #A89C94;border-radius:4px;padding:6px 16px}
-.btn:hover{background:#FFDB00;color:#3F342D}
-.btn:disabled{background:#d6cbb8;color:#fff;cursor:default}
-.cond{display:flex;flex-wrap:wrap;gap:8px 24px;padding:12px 18px;background:#f6f2ea;border-bottom:1px solid #d8cfc0}
-.cond label{display:flex;align-items:center;gap:6px}
-.cond select,.cond input{font:inherit;padding:3px 6px}
-.wrap{padding:12px 18px}
-.ttl{font-weight:700;margin:4px 0 8px}
-.grid{overflow-x:auto;background:#fff;border:1px solid #d8cfc0}
-table{border-collapse:collapse;white-space:nowrap}
-th{background:#3F342D;color:#fff;font-weight:600;padding:6px 8px;text-align:left}
-td{padding:6px 8px;border-top:1px solid #e6dfd2;height:35px}
-tr:nth-child(even) td{background:#faf7f2}
-.req{background:#3F342D;color:#fff;border:0;border-radius:4px;padding:3px 12px}
-.req:hover{background:#FFDB00;color:#3F342D}
-.st-err{color:#c62828;font-weight:700}
-.st-run{color:#1565c0;font-weight:700}
-.st-done{color:#2e7d32;font-weight:700}
-.file{color:#1565c0;text-decoration:underline;cursor:pointer;background:none;border:0;padding:0}
-.err{max-width:350px;overflow:hidden;text-overflow:ellipsis}
-.side{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.panel{background:#fff;border:1px solid #d8cfc0;border-radius:6px;padding:10px 12px}
-.panel h2{font-size:15px;margin:0 0 6px}
-#ext-status{white-space:pre-wrap;font-family:Consolas,"MS Gothic",monospace;font-size:12px;min-height:60px}
-#ext-status[data-ext=on]{color:#2e7d32}
-#apilog{font-family:Consolas,"MS Gothic",monospace;font-size:12px;max-height:200px;overflow:auto;white-space:pre-wrap}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:2000}
-.modal.on{display:flex}
-.box{background:#fff;border-radius:6px;min-width:420px;max-width:760px;max-height:85vh;overflow:auto}
-.box .bh{background:#3F342D;color:#fff;font-weight:700;padding:8px 15px}
-.box .bb{padding:20px 30px}
-.box .bf{display:flex;justify-content:flex-end;gap:10px;padding:0 20px 18px}
-.box .bf button{width:100px;height:30px}
-.qa td{height:auto;padding:3px 8px}
-#visa-start{display:none}
+  * { box-sizing: border-box; }
+  body { margin: 0; padding-bottom: 26px; font-family: "Noto Sans CJK JP", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif; font-size: 14px; color: #1f2937; background: #eef2f6; }
+  .shell { display: flex; min-height: 100vh; }
+  .side { width: 250px; background: #1e293b; color: #cbd5e1; flex-shrink: 0; display: flex; flex-direction: column; }
+  .side .brand { padding: 18px 20px; font-size: 18px; font-weight: 700; color: #fff; border-bottom: 1px solid #334155; }
+  .side .user { padding: 10px 20px 14px; font-size: 12px; color: #94a3b8; border-bottom: 1px solid #334155; }
+  .side .grp { padding: 16px 20px 6px; font-size: 12px; color: #94a3b8; }
+  .side a { display: block; padding: 9px 24px; color: #e2e8f0; text-decoration: none; }
+  .side a.on { background: #334155; color: #fff; font-weight: 700; }
+  .side .ext { margin: auto 12px 40px; padding: 10px 12px; border: 1px solid #334155; border-radius: 6px; font-size: 12px; }
+  .side .ext b { display: block; color: #fff; margin-bottom: 4px; }
+  #ext-status { white-space: pre-wrap; color: #fca5a5; }
+  #ext-status[data-ext=on] { color: #86efac; }
+  #ext-status a { color: #93c5fd; }
+  .main { flex: 1; padding: 18px 22px; min-width: 0; }
+  .ptitle { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding-right: 70px; }
+  .ptitle h1 { font-size: 22px; margin: 0; }
+  .card { background: #fff; border: 1px solid #dbe2ea; border-radius: 6px; margin-bottom: 14px; }
+  .card-h { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid #e5e9ef; font-weight: 700; }
+  .card-b { padding: 14px 16px; }
+  .btn { display: inline-block; font: inherit; font-size: 14px; padding: 6px 14px; border-radius: 4px; border: 1px solid #94a3b8; background: #fff; color: #1f2937; cursor: pointer; white-space: nowrap; }
+  .btn.pri { background: #2563eb; border-color: #2563eb; color: #fff; }
+  .btn.outp { border-color: #2563eb; color: #2563eb; }
+  .btn.sm { font-size: 12px; padding: 3px 10px; }
+  .btn.req { background: #0f766e; border-color: #0f766e; color: #fff; }
+  .row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+  .lbl { width: 76px; font-weight: 700; color: #374151; }
+  input[type=text], select { font: inherit; font-size: 14px; padding: 5px 8px; border: 1px solid #b8c2cc; border-radius: 4px; background: #fff; height: 34px; }
+  select[disabled] { background: #f1f5f9; color: #94a3b8; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip { padding: 4px 12px; border: 1px solid #b8c2cc; border-radius: 14px; background: #fff; font-size: 13px; cursor: pointer; user-select: none; }
+  .chip.on { background: #dbeafe; border-color: #2563eb; color: #1d4ed8; font-weight: 700; }
+  .toolbar { display: flex; gap: 8px; align-items: center; }
+  .count { font-weight: 700; }
+  .gridwrap { overflow-x: auto; }
+  table.grid { border-collapse: collapse; width: 100%; min-width: 1280px; font-size: 13px; table-layout: fixed; }
+  table.grid th, table.grid td { border: 1px solid #e1e6ec; padding: 6px 6px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  table.grid th { background: #f3f6f9; font-weight: 700; }
+  table.grid tbody tr:nth-child(even) td { background: #fafbfc; }
+  table.grid td.err { background: #fde2e2 !important; }
+  .st { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; }
+  .st-not_applied { background: #e0f2fe; color: #075985; }
+  .st-error { background: #fee2e2; color: #991b1b; }
+  .st-processing { background: #fef3c7; color: #92400e; }
+  .st-applied { background: #dcfce7; color: #166534; }
+  .st-mail_sent { background: #ede9fe; color: #5b21b6; }
+  .st-rejected { background: #e5e7eb; color: #374151; }
+  .file { color: #1d4ed8; text-decoration: underline; cursor: pointer; background: none; border: 0; padding: 0; font: inherit; }
+  .hidden { display: none !important; }
+  .mask { position: fixed; inset: 0; background: rgba(15,23,42,.35); display: flex; align-items: center; justify-content: center; z-index: 100; }
+  .dlg { background: #fff; border-radius: 6px; box-shadow: 0 10px 30px rgba(0,0,0,.25); min-width: 400px; max-width: 760px; max-height: 85vh; overflow: auto; }
+  .dlg-h { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: #1e293b; color: #fff; border-radius: 6px 6px 0 0; font-weight: 700; }
+  .dlg-h .x { background: none; border: none; color: #fff; font-size: 18px; cursor: pointer; }
+  .dlg-b { padding: 22px 22px 8px; line-height: 1.7; white-space: pre-line; }
+  .dlg-b .kv { margin-top: 10px; padding-left: 10px; white-space: normal; }
+  .dlg-f { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 16px 16px; }
+  .inline-err { color: #b91c1c; font-size: 13px; margin-top: 8px; }
+  .spinner { width: 34px; height: 34px; border: 4px solid #cbd5e1; border-top-color: #2563eb; border-radius: 50%; margin: 6px auto 12px; animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .mini { position: fixed; right: 24px; bottom: 40px; background: #1e293b; color: #fff; padding: 10px 16px; border-radius: 6px; z-index: 90; cursor: pointer; }
+  .qa { border-collapse: collapse; font-size: 13px; }
+  .qa td { border-bottom: 1px solid #eee; padding: 3px 8px; }
+  #honesty { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3000; background: #c62828; color: #fff; font-size: 12px; padding: 4px 12px; text-align: center; }
+  .ribbon { position: fixed; top: 24px; right: -60px; width: 240px; transform: rotate(45deg); background: #c62828; color: #fff; font: bold 13px/26px Meiryo, sans-serif; text-align: center; z-index: 3001; pointer-events: none; }
+  #visa-start { display: none; }
 </style>
 </head>
 <body>
 <div class="ribbon">モック</div>
-<div id="honesty">モック（デモ用）：現行の査証申請管理アプリの申請一覧と同じ列・同じ動き。申請者と質問票は架空、API は api.js が疑似で答える（一覧と手順は置いた JSON、画像認証は固定の答え、結果は画面の中だけで変える）。どこへも送らない</div>
+<div id="honesty">モック（デモ用）：画面は概要設計書（査証申請管理 Web 化）の画面イメージに合わせた。申請者と質問票は架空、API は api.js が疑似で答える。どこへも送らない</div>
+<div class="shell">
+  <nav class="side">
+    <div class="brand">査証申請システム</div>
+    <div class="user">担当者A（sample01）</div>
+    <div class="grp">▾ 査証申請</div>
+    <a href="#" class="on">査証申請管理</a>
+    <div class="grp">▾ 管理</div>
+    <a href="#" data-nodemo="アカウント追加・変更">アカウント追加・変更</a>
+    <div class="ext"><b>ブラウザ拡張（自動入力）</b><div id="ext-status">拡張：入っていません（この画面は見られますが、自動入力は始まりません）</div></div>
+  </nav>
 
-<header>
-  <h1>査証申請一覧</h1>
-  <button class="btn" id="btnSearch">検索</button>
-  <button class="btn" id="btnClear">検索条件クリア</button>
-  <button class="btn" disabled title="このデモでは使わない">エクスポート</button>
-  <button class="btn" id="btnSts" title="チェックした行のステータスを変える（エラーの行を未申請に戻して、もう一度申請指示するときなど）">STS変更</button>
-  <button class="btn" disabled title="このデモでは使わない">閉じる</button>
-</header>
-<div class="cond">
-  <label>対象国 <select id="cCountry"><option value=""></option><option>タイ</option></select></label>
-  <label>査証種別 <select id="cType"><option value=""></option><option>Non-B（商用）</option></select></label>
-  <label>申請番号 <input id="cNo" size="12"></label>
-  <label>ステータス <select id="cStatus"><option value=""></option><option>未申請</option><option>申請指示</option><option>申請済</option><option>エラー</option></select></label>
+  <main class="main">
+    <div class="ptitle"><h1>査証申請管理</h1><button class="btn" data-nodemo="閉じる">閉じる</button></div>
+
+    <div class="card">
+      <div class="card-h"><span>検索条件</span><button class="btn sm" id="btnToggle">▲ 検索条件を隠す</button></div>
+      <div class="card-b" id="searchBody">
+        <div class="row">
+          <span class="lbl">取込日付</span>
+          <input type="text" id="dateFrom" style="width:118px"> <span>～</span> <input type="text" id="dateTo" style="width:118px">
+          <span class="lbl" style="margin-left:12px">対象国</span>
+          <select id="country" style="width:130px"></select>
+          <span class="lbl" style="margin-left:12px">査証種別</span>
+          <select id="visaType" style="width:150px" disabled><option></option></select>
+          <span class="lbl" style="margin-left:12px">申請番号</span>
+          <input type="text" id="appNo" style="width:190px">
+        </div>
+        <div class="row" style="margin-bottom:12px">
+          <span class="lbl">ステータス</span>
+          <div class="chips" id="chips"></div>
+        </div>
+        <div class="toolbar">
+          <button class="btn pri" id="btnSearch">検索</button>
+          <button class="btn" id="btnClear">検索条件クリア</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h">
+        <span>検索結果一覧</span>
+        <div class="toolbar">
+          <span class="count" id="count"></span>
+          <span style="width:18px"></span>
+          <button class="btn" data-nodemo="エクスポート">エクスポート</button>
+          <button class="btn" id="btnSts">STS変更</button>
+          <button class="btn outp" data-nodemo="書類アップロード">書類アップロード</button>
+        </div>
+      </div>
+      <div class="card-b gridwrap" style="padding:10px 12px">
+        <table class="grid">
+          <colgroup>
+            <col style="width:40px"><col style="width:44px"><col style="width:84px"><col style="width:96px"><col style="width:72px"><col style="width:110px">
+            <col style="width:172px"><col style="width:92px"><col style="width:126px"><col style="width:100px"><col style="width:110px"><col style="width:190px"><col>
+          </colgroup>
+          <thead><tr>
+            <th><input type="checkbox" id="chkAll"></th><th>SEQ</th><th></th><th>ステータス</th><th>対象国</th><th>査証種別</th>
+            <th>フォルダ名</th><th>取込日付</th><th>申請番号</th><th>申請指示日付</th><th>申請指示端末</th><th>申請ファイル</th><th>エラー内容</th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
 </div>
 
-<div class="wrap">
-  <div class="ttl">検索結果一覧</div>
-  <div class="grid"><table>
-    <thead><tr><th><input type="checkbox" disabled></th><th>SEQ</th><th></th><th>ステータス</th><th>対象国</th><th>査証種別</th><th>フォルダ名</th><th>取込日付</th><th>申請番号</th><th>申請指示日付</th><th>申請指示端末</th><th>申請ファイル</th><th>エラー内容</th></tr></thead>
-    <tbody id="rows"></tbody>
-  </table></div>
-
-  <div class="side">
-    <div class="panel">
-      <h2>ブラウザ拡張（自動入力）</h2>
-      <div id="ext-status">拡張：入っていません（この画面は見られますが、自動入力は始まりません）</div>
-      <div style="margin-top:8px">操作の間隔：<select id="optWait"><option value="flow">登録どおり（1 操作ごとに登録した秒数）</option><option value="short">速く（1 秒の間隔を 0.2 秒に）</option></select></div>
-      <div id="waitSum" style="margin-top:4px;font-size:12px;color:#555"></div>
-    </div>
-    <div class="panel">
-      <h2>疑似 API（api.js）の記録：一覧の画面と拡張が問い合わせた内容</h2>
-      <div id="apilog">まだありません</div>
-    </div>
-  </div>
-</div>
-
-<!-- 申請指示の確認（現行と同じ文言） -->
-<div class="modal" id="mConfirm"><div class="box">
-  <div class="bh">申請指示</div>
-  <div class="bb">以下査証申請指示を行います。宜しいでしょうか。<div id="cfInfo" style="margin:10px 0 0 10px"></div></div>
-  <div class="bf"><button id="cfYes">はい</button><button id="cfNo">いいえ</button></div>
-</div></div>
-
-<!-- STS変更（現行の WinForms の STS変更と同じ流れ：行をチェック → 変更先を選ぶ → 確認）2026-12-07 -->
-<div class="modal" id="mSts"><div class="box">
-  <div class="bh">STS変更</div>
-  <div class="bb"><div id="stsMsg"></div><div id="stsPick" style="margin-top:10px">変更先：<select id="stsTo"><option>未申請</option></select></div></div>
-  <div class="bf"><button id="stsYes">はい</button><button id="stsNo">いいえ</button></div>
-</div></div>
-
-<!-- 拡張が入っていないときの知らせ（2026-12-08 依頼者「申請できないようにガード。Edge なら拡張の URL へ誘導」） -->
-<div class="modal" id="mNoExt"><div class="box">
-  <div class="bh">申請指示できません</div>
-  <div class="bb" id="noExtMsg"></div>
-  <div class="bf"><button id="noExtClose">閉じる</button></div>
-</div></div>
-
-<!-- 申請ファイル（質問票）の中身 -->
-<div class="modal" id="mFile"><div class="box">
-  <div class="bh" id="fTitle">申請ファイル</div>
-  <div class="bb"><div style="margin-bottom:8px;font-size:13px">質問票の答え（架空）。本番では API がこの Excel を読んで、手順の各行の値（columnInfo）にして拡張へ渡す。</div><table class="qa" id="fBody"></table></div>
-  <div class="bf"><button id="fClose">閉じる</button></div>
-</div></div>
+<div id="layer"></div>
+<div id="miniBox" class="mini hidden">処理中...</div>
 
 <!-- 拡張への開始の指示（拡張の list-start.js がここを見る） -->
 <div id="visa-start"></div>
+<!-- 疑似 API の記録（画面には表示しない。試験のプログラム verify-list.js が読む） -->
+<pre id="apilog" hidden></pre>
 
 <script src="api.js"></script>
 <script>
 'use strict';
 {
-let rows = [];
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const stCls = { 'エラー': 'st-err', '申請指示': 'st-run', '申請済': 'st-done' };
+// ステータス（設計書 3.2）。api.js の表示名と対応させる
+const STATUSES = [['not_applied', '未申請'], ['error', 'エラー'], ['processing', '処理中'], ['applied', '申請済'], ['mail_sent', 'メール送信済'], ['rejected', '却下']];
+const CODE = Object.fromEntries(STATUSES.map(([c, n]) => [n, c]));
+const STS_FROM = ['未申請', 'エラー', '却下'];          // 設計書 3.8（2）
+const STS_TO = ['未申請', 'エラー', '申請済', '却下'];  // 設計書 4 章 No.8
+let rows = [];
+let shown = [];
+let selected = [];
+let errSeq = [];
 
-function render() {
-  const c = { country: $('cCountry').value, type: $('cType').value, no: $('cNo').value.trim(), status: $('cStatus').value };
-  const list = rows.filter((r) => (!c.country || r.countryName === c.country) && (!c.type || r.visaTypeName === c.type) && (!c.no || String(r.applicationNumber || '').includes(c.no)) && (!c.status || r.status === c.status));
-  $('rows').innerHTML = list.map((r) => '<tr>' +
-    '<td><input type="checkbox" class="chk" data-chk="' + esc(r.visaRequestId) + '"></td>' +
-    '<td>' + esc(r.seq) + '</td>' +
-    '<td>' + (r.status === '未申請' ? '<button class="req" data-id="' + esc(r.visaRequestId) + '">申請指示</button>' : '') + '</td>' +
-    '<td class="' + (stCls[r.status] || '') + '">' + esc(r.status) + '</td>' +
-    '<td>' + esc(r.countryName) + '</td><td>' + esc(r.visaTypeName) + '</td><td>' + esc(r.folderName) + '</td><td>' + esc(r.importedAt) + '</td>' +
-    '<td>' + esc(r.applicationNumber) + '</td><td>' + esc(r.instructionDate) + '</td><td>' + esc(r.terminal) + '</td>' +
-    '<td><button class="file" data-file="' + esc(r.visaRequestId) + '">' + esc(r.fileName) + '</button></td>' +
-    '<td class="err" title="' + esc(r.errorMessage) + '">' + esc(r.errorMessage) + '</td></tr>').join('');
+// ---- 日付（YYYY/MM/DD） ----
+const fmt = (d) => d.getFullYear() + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + String(d.getDate()).padStart(2, '0');
+const parse = (s) => { const m = /^(\d{4})\/(\d{1,2})\/(\d{1,2})$/.exec(String(s).trim()); if (!m) return null; const d = new Date(+m[1], +m[2] - 1, +m[3]); return d.getMonth() === +m[2] - 1 ? d : null; };
+
+// ---- メッセージ（設計書 3.11） ----
+function closeDlg() { $('layer').innerHTML = ''; }
+function dialog(title, body, buttons, { x = true } = {}) {
+  return new Promise((resolve) => {
+    $('layer').innerHTML = '<div class="mask"><div class="dlg"><div class="dlg-h"><span>' + esc(title) + '</span>' + (x ? '<button class="x" data-r="">×</button>' : '') + '</div>' +
+      '<div class="dlg-b">' + body + '</div><div class="dlg-f">' + buttons.map((b, i) => '<button class="btn ' + (i === 0 ? 'pri' : '') + '" data-r="' + esc(b) + '">' + esc(b) + '</button>').join('') + '</div></div></div>';
+    $('layer').querySelectorAll('[data-r]').forEach((b) => b.addEventListener('click', () => { const r = b.dataset.r; closeDlg(); resolve(r); }));
+  });
 }
-const byId = (id) => rows.find((r) => String(r.visaRequestId) === String(id));
+const message = (title, text) => dialog(title, esc(text), ['OK']);
 
-// 2026-12-08 拡張が入っていなければ申請指示させない（状態を「申請指示」に進めると、後から拡張を入れても始まらないため）。
-//   Edge ならストアのページへのリンクを出す。ほかのブラウザ（Chrome など）は Edge のストアから入れられないので、Edge で開くよう案内する
+// ---- 検索条件 ----
+function renderChips() { $('chips').innerHTML = STATUSES.map(([c, n]) => '<span class="chip ' + (selected.includes(n) ? 'on' : '') + '" data-st="' + n + '">' + n + '</span>').join(''); }
+$('chips').addEventListener('click', (e) => { const c = e.target.closest('.chip'); if (!c) return; const n = c.dataset.st; selected = selected.includes(n) ? selected.filter((x) => x !== n) : [...selected, n]; renderChips(); });
+const VISA = {};
+function setCountry(name) {
+  $('country').value = name;
+  $('visaType').innerHTML = '<option></option>' + (VISA[name] || []).map((x) => '<option>' + esc(x) + '</option>').join('');
+  $('visaType').disabled = !name;
+}
+$('country').addEventListener('change', () => setCountry($('country').value)); // 処理 P6
+function initial() { // 処理 P1：検索条件を初期状態にし、一覧は空
+  const t = new Date(); const f = new Date(t); f.setDate(t.getDate() - 7);
+  $('dateFrom').value = fmt(f); $('dateTo').value = fmt(t);
+  setCountry(''); $('appNo').value = ''; selected = []; renderChips();
+  shown = []; errSeq = []; renderRows();
+}
+$('btnToggle').addEventListener('click', () => { const h = $('searchBody').classList.toggle('hidden'); $('btnToggle').textContent = h ? '▼ 検索条件を表示' : '▲ 検索条件を隠す'; });
+
+// ---- 一覧 ----
+function renderRows() {
+  $('rows').innerHTML = shown.map((r, i) => {
+    const seq = i + 1;
+    const btn = r.status === '未申請' ? '<button class="btn req sm" data-id="' + esc(r.visaRequestId) + '">申請指示</button>' : '';
+    return '<tr><td class="' + (errSeq.includes(seq) ? 'err' : '') + '"><input type="checkbox" class="chk" data-chk="' + esc(r.visaRequestId) + '"></td><td>' + seq + '</td><td>' + btn + '</td>' +
+      '<td><span class="st st-' + (CODE[r.status] || 'not_applied') + '">' + esc(r.status) + '</span></td><td>' + esc(r.countryName) + '</td><td title="' + esc(r.visaTypeName) + '">' + esc(r.visaTypeName) + '</td>' +
+      '<td title="' + esc(r.folderName) + '">' + esc(r.folderName) + '</td><td>' + esc(r.importedAt) + '</td><td>' + esc(r.applicationNumber) + '</td><td>' + esc(r.instructionDate) + '</td><td>' + esc(r.terminal) + '</td>' +
+      '<td><button class="file" data-file="' + esc(r.visaRequestId) + '" title="' + esc(r.fileName) + '">' + esc(r.fileName) + '</button></td><td title="' + esc(r.errorMessage) + '">' + esc(r.errorMessage) + '</td></tr>';
+  }).join('');
+  $('count').textContent = shown.length ? '全 ' + shown.length + ' 件' : '';
+  $('chkAll').checked = false;
+}
+async function search(title) { // 設計書 3.7
+  const f = parse($('dateFrom').value), t = parse($('dateTo').value);
+  if (!f || !t || t < f) { await message(title, '日付の範囲を正しく入力してください。'); return false; }
+  if ((t - f) / 86400000 > 365) { await message(title, '日付の範囲が１年を超えています。'); return false; }
+  const no = $('appNo').value.trim();
+  if (no && !/^[A-Za-z0-9]+$/.test(no)) { await message(title, '申請番号は半角英数字のみ入力可能です。'); return false; }
+  const co = $('country').value, vt = $('visaType').value;
+  shown = rows.filter((r) => { const d = parse(r.importedAt); return d && d >= f && d <= t && (!co || r.countryName === co) && (!vt || r.visaTypeName === vt) && (!no || String(r.applicationNumber || '').startsWith(no)) && (!selected.length || selected.includes(r.status)); })
+    .sort((a, b) => String(b.importedAt).localeCompare(String(a.importedAt)) || b.visaRequestId - a.visaRequestId).slice(0, 100);
+  errSeq = []; renderRows();
+  if (!shown.length) await message(title, '該当のデータが存在していません。');
+  return true;
+}
+const reload = () => { // 一覧の再読み込み：表示中の行を最新の状態で描き直す
+  shown = shown.map((s) => rows.find((r) => r.visaRequestId === s.visaRequestId) || s); renderRows();
+};
+$('btnSearch').addEventListener('click', () => search('検索'));
+$('btnClear').addEventListener('click', initial);
+$('chkAll').addEventListener('change', () => document.querySelectorAll('.chk').forEach((c) => (c.checked = $('chkAll').checked)));
+$('rows').addEventListener('change', (e) => { if (e.target.classList.contains('chk') && !e.target.checked && errSeq.length) { errSeq = []; const keep = [...document.querySelectorAll('.chk:checked')].map((c) => c.dataset.chk); renderRows(); keep.forEach((id) => (document.querySelector('.chk[data-chk="' + id + '"]').checked = true)); } });
+document.querySelectorAll('[data-nodemo]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); message(b.dataset.nodemo, 'このデモでは「' + b.dataset.nodemo + '」は動きません。'); }));
+
+// ---- 拡張が入っているか（設計書 7 章 No.15 への当方の案：入っていなければ申請指示を止め、Edge ならストアへ案内する） ----
 const STORE_URL = 'https://microsoftedge.microsoft.com/addons/detail/fdeipialmhpkacaoplolfkkkoiapjgee';
 const isEdge = /\bEdg\//.test(navigator.userAgent);
 const extState = () => $('ext-status').getAttribute('data-ext') || 'none'; // on＝入っている／stale＝入れ直された／none＝入っていない
 function noExtHtml() {
   if (extState() === 'stale') return '拡張が入れ直されました。このページを再読み込み（F5）してから、もう一度［申請指示］を押してください。';
-  return '自動入力の拡張が入っていないため、申請指示できません（状態は「未申請」のままです）。<br><br>' +
-    (isEdge
-      ? '<a href="' + STORE_URL + '" target="_blank" rel="noopener">拡張「査証申請 自動入力（デモ）」をストアで入れる</a><br>入れたら、このページを再読み込み（F5）してから、もう一度［申請指示］を押してください。'
-      : 'この拡張は Microsoft Edge 用です（Chrome 用はまだありません）。このページを Edge で開き、次のページから拡張を入れてください。<br><span style="user-select:all;font-size:12px">' + STORE_URL + '</span>');
+  return '自動入力の拡張が入っていないため、申請指示できません（ステータスは「未申請」のままです）。<br><br>' + (isEdge
+    ? '<a href="' + STORE_URL + '" target="_blank" rel="noopener">拡張「査証申請 自動入力（デモ）」をストアで入れる</a><br>入れたら、このページを再読み込み（F5）してから、もう一度［申請指示］を押してください。'
+    : 'この拡張は Microsoft Edge 用です。このページを Edge で開き、次のページから拡張を入れてください。<br><span style="user-select:all;font-size:12px">' + STORE_URL + '</span>');
 }
-if (extState() === 'none') $('ext-status').innerHTML = '拡張：入っていません（自動入力は始まりません）<br>' + (isEdge ? '<a href="' + STORE_URL + '" target="_blank" rel="noopener">ストアで拡張を入れる</a>（入れたら F5）' : 'Microsoft Edge で開いてください（拡張は Edge 用）');
-$('noExtClose').onclick = () => $('mNoExt').classList.remove('on');
+setTimeout(() => { if (extState() === 'none') $('ext-status').innerHTML = '拡張：入っていません（自動入力は始まりません）<br>' + (isEdge ? '<a href="' + STORE_URL + '" target="_blank" rel="noopener">ストアで拡張を入れる</a>（入れたら F5）' : 'Microsoft Edge で開いてください（拡張は Edge 用）'); }, 300);
 
-let pending = null;
-$('rows').addEventListener('click', (e) => {
+// ---- 申請指示（設計書 3.9） ----
+let running = null; // 処理中の申請 ID
+function progress() { // 図 4：処理中の表示。－ で最小化、× で閉じる（申請は処理中のまま）
+  $('miniBox').classList.add('hidden');
+  $('layer').innerHTML = '<div class="mask"><div class="dlg"><div class="dlg-h"><span>申請指示</span><span><button class="x" id="pgMin" title="最小化">－</button><button class="x" id="pgX">×</button></span></div>' +
+    '<div class="dlg-b" style="text-align:center;padding-bottom:26px"><div class="spinner"></div>処理中です。画面を閉じないでください。</div></div></div>';
+  $('pgMin').onclick = () => { closeDlg(); $('miniBox').classList.remove('hidden'); };
+  $('pgX').onclick = () => { closeDlg(); running = null; };
+}
+$('miniBox').addEventListener('click', progress);
+function finish() { running = null; closeDlg(); $('miniBox').classList.add('hidden'); reload(); } // 3.9（4）
+$('rows').addEventListener('click', async (e) => {
   const b = e.target.closest('button');
   if (!b) return;
-  if (b.dataset.id && extState() !== 'on') { $('noExtMsg').innerHTML = noExtHtml(); $('mNoExt').classList.add('on'); return; }
-  if (b.dataset.id) {
-    const r = byId(b.dataset.id);
-    pending = r;
-    $('cfInfo').innerHTML = 'フォルダ名：' + esc(r.folderName) + '<br>対象国：' + esc(r.countryName) + '<br>査証種別：' + esc(r.visaTypeName);
-    $('mConfirm').classList.add('on');
-  } else if (b.dataset.file) {
-    const r = byId(b.dataset.file);
-    $('fTitle').textContent = '申請ファイル：' + r.fileName;
-    $('fBody').innerHTML = r.questionnaire
-      ? r.questionnaire.map(([k, v]) => '<tr><td>' + esc(k) + '</td><td><b>' + esc(v) + '</b></td></tr>').join('') + '<tr><td>添付</td><td>' + esc((r.attachments || []).join('、')) + '</td></tr>'
-      : '<tr><td>このデモでは中身を持たない申請です</td></tr>';
-    $('mFile').classList.add('on');
+  if (b.dataset.file) {
+    const r = rows.find((x) => String(x.visaRequestId) === b.dataset.file);
+    const body = r.questionnaire ? '<div style="margin-bottom:8px;font-size:13px">質問票の答え（架空）。本番では API がこの Excel を読んで、手順の各行の値にして拡張へ渡す。</div><table class="qa">' +
+      r.questionnaire.map(([k, v]) => '<tr><td>' + esc(k) + '</td><td><b>' + esc(v) + '</b></td></tr>').join('') + '<tr><td>添付</td><td>' + esc((r.attachments || []).join('、')) + '</td></tr></table>' : 'このデモでは中身を持たない申請です';
+    dialog('申請ファイル：' + r.fileName, body, ['閉じる']);
+    return;
   }
+  if (!b.dataset.id) return;
+  if (extState() !== 'on') { dialog('申請指示', noExtHtml(), ['閉じる']); return; }
+  const r = rows.find((x) => String(x.visaRequestId) === b.dataset.id);
+  const ans = await dialog('申請指示', '以下査証申請指示を行います。宜しいでしょうか。<div class="kv" id="cfInfo">フォルダ名：' + esc(r.folderName) + '<br>対象国　：' + esc(r.countryName) + '<br>査証種別：' + esc(r.visaTypeName) + '</div>', ['はい', 'いいえ']);
+  if (ans !== 'はい') return;
+  if (extState() !== 'on') { dialog('申請指示', noExtHtml(), ['閉じる']); return; }
+  running = r.visaRequestId;
+  progress();
+  VisaApi.instruct(r.visaRequestId, 'このブラウザ'); // ステータスを処理中に、申請指示日付と端末を記録（3.9（2））
+  reload();
+  $('visa-start').textContent = JSON.stringify({ id: r.visaRequestId, opts: { alert: 'ok', confirm: 'ok', wait: 'flow' }, at: Date.now() }); // 3.9（3）
 });
-$('cfNo').onclick = () => { pending = null; $('mConfirm').classList.remove('on'); };
-$('cfYes').onclick = () => {
-  const r = pending; pending = null; $('mConfirm').classList.remove('on');
-  // 確認のダイアログを開いている間に拡張が外れた場合も、状態を進めない
-  if (extState() !== 'on') { $('noExtMsg').innerHTML = noExtHtml(); $('mNoExt').classList.add('on'); return; }
-  VisaApi.instruct(r.visaRequestId, 'このブラウザ');
-  // 拡張へ：申請 ID と、ダイアログの扱い・待ちの選択を渡す
-  $('visa-start').textContent = JSON.stringify({ id: r.visaRequestId, opts: { alert: 'ok', confirm: 'ok', wait: $('optWait').value }, at: Date.now() });
-};
-$('fClose').onclick = () => $('mFile').classList.remove('on');
-// 2026-12-07 STS変更：エラーの行などを「未申請」に戻して、もう一度申請指示できるようにする（依頼者「もう申請指示できない。まずくない？」）
-let stsIds = [];
-$('btnSts').onclick = () => {
-  stsIds = [...document.querySelectorAll('.chk:checked')].map((c) => c.dataset.chk);
-  $('stsPick').style.display = stsIds.length ? '' : 'none';
-  $('stsYes').style.display = stsIds.length ? '' : 'none';
-  $('stsMsg').textContent = stsIds.length ? 'チェックされたステータスの変更を行います。宜しいでしょうか？（' + stsIds.length + ' 件）' : 'ステータスを変える行にチェックを入れてください。';
-  $('stsNo').textContent = stsIds.length ? 'いいえ' : '閉じる';
-  $('mSts').classList.add('on');
-};
-$('stsNo').onclick = () => $('mSts').classList.remove('on');
-$('stsYes').onclick = () => { $('mSts').classList.remove('on'); VisaApi.changeStatus(stsIds, $('stsTo').value); };
-$('btnSearch').onclick = render;
-$('btnClear').onclick = () => { ['cCountry', 'cType', 'cNo', 'cStatus'].forEach((k) => ($(k).value = '')); render(); };
+VisaApi.onChange(() => {
+  if (running != null) { const r = rows.find((x) => x.visaRequestId === running); if (r && r.status !== '処理中') { finish(); return; } }
+  reload();
+});
+
+// ---- STS変更（設計書 3.8） ----
+$('btnSts').addEventListener('click', async () => {
+  const ids = [...document.querySelectorAll('.chk:checked')].map((c) => c.dataset.chk);
+  if (!ids.length) { await message('STS変更', 'いずれかのデータを選択してください。'); return; }
+  const bad = shown.map((r, i) => (ids.includes(String(r.visaRequestId)) && !STS_FROM.includes(r.status) ? i + 1 : 0)).filter(Boolean);
+  if (bad.length) { errSeq = bad; renderRows(); ids.forEach((id) => (document.querySelector('.chk[data-chk="' + id + '"]').checked = true)); await message('STS変更', '更新不可能なステータスが含まれています。'); return; }
+  let to = '';
+  for (let err = false; ;) {
+    const ans = await dialog('STS変更', '<div style="display:flex;gap:12px;align-items:center"><b>ステータス</b><select id="stsSel" style="width:220px"><option></option>' + STS_TO.map((s) => '<option>' + s + '</option>').join('') + '</select></div>' +
+      (err ? '<div class="inline-err">※ステータスを選択してください。</div>' : ''), ['更新', 'キャンセル']);
+    if (ans !== '更新') return;
+    to = window.__stsPicked || ''; window.__stsPicked = '';
+    if (to) break;
+    err = true;
+  }
+  if ((await dialog('STS変更', 'チェックされたステータスの変更を行います。\n宜しいでしょうか。', ['はい', 'いいえ'])) !== 'はい') return;
+  VisaApi.changeStatus(ids, to);
+  await message('STS変更', '更新処理が完了しました。');
+});
+// STS変更の画面の選択を、閉じる前に拾う（dialog は閉じると中身を消すため）
+document.addEventListener('change', (e) => { if (e.target.id === 'stsSel') window.__stsPicked = e.target.value; });
 
 const logLines = [];
-VisaApi.onLog((s) => { logLines.push(new Date().toLocaleTimeString('ja-JP') + ' ' + s); $('apilog').textContent = logLines.slice(-30).join('\n'); $('apilog').scrollTop = 1e9; });
-VisaApi.onChange(render);
-// 2026-12-07 操作の間隔の合計：申請の手順（flowUrl）を読み、査証種別ごとに waitingTime を足して出す（依頼者「時間出せるよね」）。
-//   速く＝拡張の short と同じ読み替え（1 秒の行だけ 0.2 秒）。入力そのものの時間と人が押す所は含まない
-async function showWaitSum() {
-  const seen = {};
-  for (const r of rows) {
-    const k = r.countryName + ' ' + r.visaTypeName;
-    if (seen[k] || !r.flowUrl) continue;
-    try {
-      const d = (await (await fetch(r.flowUrl)).json()).visaFlowDetails || [];
-      const sec = d.map((x) => +x.waitingTime || 0);
-      const flow = sec.reduce((a, b) => a + b, 0);
-      const fast = sec.reduce((a, b) => a + (b === 1 ? 0.2 : b), 0);
-      seen[k] = k + '（' + d.length + ' 操作）：登録どおり 計 ' + flow + ' 秒／速く 計 約 ' + Math.round(fast) + ' 秒';
-    } catch (e) { seen[k] = k + '：手順を読めず（' + e.message + '）'; }
-  }
-  const lines = Object.values(seen);
-  $('waitSum').textContent = lines.length ? '間隔の合計（入力そのものの時間と、人が押す所は含まない）\n' + lines.join('\n') : '';
-  $('waitSum').style.whiteSpace = 'pre-line';
-}
-VisaApi.list().then((r) => { rows = r; render(); showWaitSum(); }).catch((e) => { $('rows').innerHTML = '<tr><td colspan="13">一覧を読めませんでした：' + esc(e.message) + '</td></tr>'; });
+VisaApi.onLog((s) => { logLines.push(new Date().toLocaleTimeString('ja-JP') + ' ' + s); $('apilog').textContent = logLines.slice(-50).join('\n'); });
+
+// ---- 起動 ----
+VisaApi.list().then((r) => {
+  rows = r;
+  for (const x of rows) { (VISA[x.countryName] = VISA[x.countryName] || []); if (!VISA[x.countryName].includes(x.visaTypeName)) VISA[x.countryName].push(x.visaTypeName); }
+  $('country').innerHTML = '<option></option>' + Object.keys(VISA).map((c) => '<option>' + esc(c) + '</option>').join('');
+  initial();
+}).catch((e) => { $('rows').innerHTML = '<tr><td colspan="13">一覧を読めませんでした：' + esc(e.message) + '</td></tr>'; });
 }
 </script>
 </body>
