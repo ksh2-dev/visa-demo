@@ -1,0 +1,50 @@
+/* インドの申請書（モック・静的版）の見た目。作成：当方（Claude）2026-12-09。本物の CSS は使わない（自作）。
+   モックの印（右上の帯・下の帯）は html の疑似要素で表示する。body に要素を足すと、Craft さんの XPath（/html/body/div[5] など、
+   要素の順番で場所を指すもの）がずれるため */
+html::after{content:"モック";position:fixed;top:30px;right:-58px;width:240px;transform:rotate(45deg);background:#c62828;color:#fff;
+  font:bold 13px/26px Meiryo,sans-serif;text-align:center;z-index:2147483647;pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+html::before{content:"正体：モックサイト（本物ではありません）。拡張のデモのために作った架空の申請ページです。ロゴ・サイト名・組織名はモザイク風の絵に置き換えています。入力した値はどこへも送りません。";
+  position:fixed;left:0;right:0;bottom:0;z-index:2147483646;background:#c62828;color:#fff;font:12px/1.5 Meiryo,sans-serif;padding:3px 12px;text-align:center;pointer-events:none}
+*{box-sizing:border-box}
+body{margin:0;padding-bottom:26px;font:14px/1.5 "Segoe UI",Arial,Meiryo,sans-serif;background:#eef2f7;color:#222}
+a{color:#0d477c}
+.mosaic{display:inline-block;vertical-align:middle}
+/* 入口（tvoa.html） */
+header.mock-top{background:#fff;border-bottom:4px solid #e08a2c;padding:8px 20px;display:flex;align-items:center;gap:14px}
+header.mock-top .name{font-weight:bold;color:#555}
+marquee{display:block;background:#fff8e1;color:#7a4a00;font-size:13px;padding:2px 0}
+section.bannerarea{background:#0d477c;color:#fff;padding:22px 20px}
+section.bannerarea ul{margin:6px 0 0;padding-left:18px}
+section.site-function{padding:20px}
+section.site-function .container{max-width:960px;margin:0 auto}
+section.site-function ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+section.site-function li{background:#fff;border:1px solid #c9d6e6;border-radius:4px;padding:16px;text-align:center}
+section.site-function li a{font-weight:bold;text-decoration:none}
+.clearfix{clear:both}
+.modal{display:none}
+footer{background:#333;color:#ccc;font-size:12px;padding:10px 20px;text-align:center}
+/* 申請書 */
+.wrapper{max-width:1000px;margin:0 auto;background:#fff;border:1px solid #c9d6e6;padding:0 0 16px}
+.pageHeader{height:70px;background:#fff;border-bottom:4px solid #e08a2c;display:flex;align-items:center;padding:0 16px;gap:12px}
+.pageHeading1{background:#0d477c;color:#fff;font-weight:bold;font-size:16px;padding:6px 12px}
+.pageHeading2{background:#6c9bd2;color:#fff;font-weight:bold;padding:4px 10px;margin:14px 0 6px}
+.text_center{text-align:center}
+.container{padding:0 12px}
+.form_container{padding:6px 12px}
+.form-disabled{opacity:.45}
+.row{display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px dotted #e3e8ef;flex-wrap:wrap}
+.row.text_center{display:block}
+.col-1,.col-31{width:300px;font-weight:bold;color:#333}
+.col-2,.col-32{flex:1;min-width:260px}
+.col-3,.col-33{width:120px;color:#777;font-size:12px}
+.mandatory::after{content:" *";color:#c00}
+input[type=text],select{padding:3px 5px;border:1px solid #9aaabd;border-radius:2px;font-size:13px;max-width:100%}
+.btn{padding:6px 18px;border:1px solid #0d477c;background:#0d477c;color:#fff;border-radius:3px;cursor:pointer;font-size:14px}
+.error1,.mock_err{color:#c00;font-weight:bold;margin:6px 0}
+.notice_message{color:#555;font-size:12px}
+.mock_tabs{margin:6px 12px;font-size:13px}
+.mock_tabs span{display:inline-block;padding:3px 10px;margin-right:4px;border:1px solid #9bb7da;border-radius:3px;color:#335}
+.mock_tabs span.cur{background:#0d477c;color:#fff;border-color:#0d477c}
+.mock_msg{color:#0d477c;font-weight:bold;margin:8px 12px}
+.mock_msg span span{color:#c00}
+.question-block,#question3{margin:10px 0}

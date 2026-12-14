@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>[モック] 渡航認証の申請サイト（試験用・ESTA の手順の形）</title>
+<!-- 作成：当方（Claude）2026-12-09。Craft さんの ESTA の手順（SVN doc/99_保守/質問/visa_frow_detail.xlsx、113 行）が探す要素を持つ、架空の申請ページ。
+     本物の HTML・CSS・画像・スクリプトは使わない。画面の作りは、手順の XPath（app-root・app-disclaimer・app-personal-info などの並び）から組み立てた。
+     2 ページ目（申請者・旅券）から先の本物の画面は、だれも見ていない（2026-11-26 の時点）。ここにあるのは XPath が当たるための作りで、本物の見た目・動きの再現ではない。
+     ロゴ・サイト名・組織名はモザイク風の絵に置き換えた。値はどこへも送らない。
+     body の子：app-root（中の最初の div に今の画面）と、モーダル（id で探される）。モックの印は html の疑似要素で表示する（XPath の並びを変えないため） -->
+<style>
+html::after{content:"モック";position:fixed;top:30px;right:-58px;width:240px;transform:rotate(45deg);background:#c62828;color:#fff;font:bold 13px/26px Meiryo,sans-serif;text-align:center;z-index:2147483647;pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+html::before{content:"正体：モックサイト（本物ではありません）。拡張のデモのために作った架空の申請ページです。ロゴ・サイト名・組織名はモザイク風の絵に置き換えています。入力した値はどこへも送りません。";position:fixed;left:0;right:0;bottom:0;z-index:2147483646;background:#c62828;color:#fff;font:12px/1.5 Meiryo,sans-serif;padding:3px 12px;text-align:center;pointer-events:none}
+*{box-sizing:border-box}
+body{margin:0;padding-bottom:26px;font:14px/1.5 "Segoe UI",Arial,Meiryo,sans-serif;background:#f1f3f6;color:#1b1b1b}
+app-root,app-disclaimer,app-personal-info,app-travel-info,app-eligibility,app-form-nav,app-other-citizenship-section,app-ge-section,app-employment-section{display:block}
+.top{background:#112e51;color:#fff;padding:10px 24px;display:flex;align-items:center;gap:14px}
+.top b{font-size:18px}
+.page{max-width:960px;margin:16px auto;background:#fff;border:1px solid #d6dbe3;padding:18px 24px}
+h2{color:#112e51;margin:4px 0 12px}
+h3{color:#112e51;font-size:15px;margin:18px 0 6px;border-bottom:2px solid #e5e9f0;padding-bottom:3px}
+.q{margin:10px 0}.q>div:first-child{font-weight:bold}
+.yn{display:flex;gap:18px}
+label.chk{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+label.chk input{display:none}
+label.chk span:nth-of-type(4){display:inline-block;width:18px;height:18px;border:2px solid #112e51;border-radius:3px;vertical-align:middle}
+label.chk input:checked~span:nth-of-type(4){background:#2e7d32;border-color:#2e7d32}
+.f{display:flex;gap:10px;align-items:center;margin:6px 0}.f>span{width:230px;font-weight:bold}
+input[type=text],select{padding:4px 6px;border:1px solid #8a97a8;border-radius:3px;font-size:13px}
+button{padding:7px 16px;border:1px solid #112e51;background:#112e51;color:#fff;border-radius:3px;cursor:pointer}
+button.sub{background:#fff;color:#112e51}
+.nav{display:flex;gap:8px;justify-content:space-between;margin-top:20px;border-top:1px solid #e5e9f0;padding-top:12px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1000}
+.modal.show{display:block}
+.modal>div{max-width:560px;margin:90px auto;background:#fff;border-radius:6px}
+.modal>div>div{padding:14px 18px}
+.menu{position:relative;display:inline-block}
+#apply_link{display:none;position:absolute;right:0;top:36px;background:#fff;color:#112e51;border:1px solid #ccc;min-width:220px;z-index:10}
+#apply_link.show{display:block}
+#apply_link ul{list-style:none;margin:0;padding:0}#apply_link li{padding:8px 12px;cursor:pointer}#apply_link li:hover{background:#eef}
+.hidden{display:none}
+/* 2026-12-09：本物を見ていない画面（personal・travel・eligibility・retrieve）は、帯を紫にして未観測・推定と表示する。本物で見たのは 1〜2 ページ目の入口まで（調査_ESTA原本_2026-11-26） */
+html.unseen::before{content:"【未観測・推定】このページは本物の画面を見ていません。Craft さんの手順の定義（XPath）から推定して作った架空のページです。本物と違う場合があります。値はどこへも送りません。";background:#6a1b9a}
+html.seen::before{content:"正体：モックサイト（本物ではありません）。本物の画面は見ていますが、このページは Craft さんの手順が当たるように当方が簡略に作った物です。値はどこへも送りません。"}
+</style>
+</head>
+<body>
+<app-root><div id="view"></div></app-root>
+<div id="splashModal" class="modal show"><div><div><div><b>Notice（モック）</b><p>This is a mock site for a browser extension demo.</p></div><div><button type="button" onclick="hideM('splashModal')">CLOSE</button></div></div></div></div>
+<div id="confirmModal" class="modal"><div><div><div><b>Security Notification（モック）</b><p>Mock text.</p></div><div><button type="button" id="confirmBtn" onclick="hideM('confirmModal');show('disclaimer')">CONFIRM &amp; CONTINUE</button></div></div></div></div>
+<div id="uploadPassportModal" class="modal"><div><div><div><b>Upload your passport</b></div><div><p>You must upload your passport to continue.</p></div><div><button type="button" onclick="hideM('uploadPassportModal');reader('passport')">UPLOAD YOUR PASSPORT</button></div></div></div></div>
+<div id="ocrSuccessModal" class="modal"><div><div><div><b>Passport read（モック）</b></div><div><p>The passport image was accepted.</p></div><div><button type="button" onclick="hideM('ocrSuccessModal');showM('uploadSelfieModal')">ADD TO MY APPLICATION</button> <button type="button" class="sub" onclick="hideM('ocrSuccessModal')">CANCEL</button></div></div></div></div>
+<div id="uploadSelfieModal" class="modal"><div><div><div><b>Upload your photo</b></div><div><div><p>Upload a photo of your face.</p></div><div><button type="button" onclick="hideM('uploadSelfieModal');reader('selfie')">UPLOAD YOUR SELFIE</button></div></div></div></div></div>
+<div id="selfieSuccessModal" class="modal"><div><div><div><b>Photo accepted（モック）</b></div><div><p>The photo was accepted.</p></div><div><button type="button" class="sub" onclick="hideM('selfieSuccessModal')">RETAKE</button> <button type="button" onclick="hideM('selfieSuccessModal')">CONTINUE</button></div></div></div></div>
+<div id="verifyMrzModal" class="modal"><div><div><form onsubmit="return false"><div><b>Verify passport information（モック）</b></div><div><p>Please confirm the information read from your passport.</p></div><div><button type="button" class="sub" onclick="hideM('verifyMrzModal')">EDIT</button> <button type="button" onclick="mrzOk()">CONFIRM &amp; CONTINUE</button></div></form></div></div></div>
+<div id="alertModal" class="modal"><div><div><div><p>A verification code will be sent to your e-mail address.（モック）</p></div><div><button type="button" id="alertBtn" onclick="hideM('alertModal')">OK</button></div></div></div></div>
+<div id="sendCode" class="modal"><div><div><b>Verify your e-mail</b></div><div><button type="button" class="sub" onclick="hideM('sendCode')">CANCEL</button> <button type="button" onclick="hideM('sendCode');showM('enterCode')">Send Code</button></div></div></div>
+<div id="enterCode" class="modal"><div><div><form onsubmit="return false"><div><b>Enter the code</b></div><div><p>モックではメールは送りません。4 文字を入れてください。</p><input type="text" id="eCode" maxlength="4"></div><div><button type="button" class="sub" onclick="hideM('enterCode')">CANCEL</button> <button type="button" class="sub" onclick="">RESEND</button> <button type="button" onclick="codeOk()">Submit Code</button></div></form></div></div></div>
+<script>
+'use strict';
+// 画面の切り替えと、モーダル。値はタブの中だけに持つ
+var $ = function (id) { return document.getElementById(id); };
+function showM(id) { $(id).classList.add('show'); }
+function hideM(id) { $(id).classList.remove('show'); }
+function yn(name, q) { // 子は 2 つ：div[1] 設問／div[2] の中の div[1] が Yes、div[2] が No。label の 4 番目の span が、手順が押す所
+  var one = function (v) { return '<div><label class="chk"><input type="radio" name="' + name + '" value="' + v + '"><span></span><span></span><span>' + v + '</span><span></span></label></div>'; };
+  return '<div>' + q + '</div><div class="yn">' + one('Yes') + one('No') + '</div>';
+}
+function chk(text) { return '<label class="chk"><input type="checkbox"><span></span><span></span><span>' + text + '</span><span></span></label>'; }
+function txt(id, label) { return '<div class="f"><span>' + label + '</span><input type="text" id="' + id + '"></div>'; }
+function sel(id, label, opts) { return '<div class="f"><span>' + label + '</span><select id="' + id + '"><option value="">Select</option>' + opts.map(function (o) { return '<option>' + o + '</option>'; }).join('') + '</select></div>'; }
+function nav(next) { // app-form-nav > div > div[1..4]：1 が SAVE AND EXIT、4 が NEXT
+  return '<app-form-nav><div class="nav"><div><button type="button" onclick="saveExit()">SAVE AND EXIT</button></div><div></div><div><button type="button" class="sub" onclick="history.back()">PREVIOUS</button></div><div><button type="button" onclick="' + next + '">NEXT</button></div></div></app-form-nav>';
+}
+var DAYS = []; for (var i = 1; i <= 31; i++) DAYS.push(String(i).padStart(2, '0'));
+var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+var YEARS = []; for (var y = 2040; y >= 1920; y--) YEARS.push(String(y));
+var COUNTRIES = ['JAPAN', 'UNITED STATES', 'UNITED KINGDOM', 'KOREA, REPUBLIC OF', 'CHINA', 'TAIWAN', 'THAILAND', 'INDIA', 'AUSTRALIA', 'CANADA', 'GERMANY', 'FRANCE'];
+var CC = ['JAPAN (+81)', 'UNITED STATES (USA) (+1)', 'UNITED KINGDOM (+44)', 'THAILAND (+66)', 'INDIA (+91)'];
+var STATES = ['CALIFORNIA', 'HAWAII', 'NEW YORK', 'TEXAS', 'WASHINGTON', 'GUAM'];
+function date3(key, label) { return sel('day_' + key, label + '（Day）', DAYS) + sel('month_' + key, label + '（Month）', MONTHS) + sel('year_' + key, label + '（Year）', YEARS); }
+function addr(suffix, us) {
+  return txt('line1_' + suffix, 'Address Line 1') + txt('line2_' + suffix, 'Address Line 2') + txt('apt_' + suffix, 'Apartment Number') + txt('city_' + suffix, 'City')
+    + (us ? sel('state_' + suffix, 'State', STATES) : txt('state_' + suffix, 'State/Province/Region') + sel('country_' + suffix, 'Country', COUNTRIES));
+}
+var VIEWS = {
+  home: function () {
+    return '<div class="top"><canvas class="mosaic" width="72" height="36"></canvas><b>渡航認証の申請（モック）</b><span style="flex:1"></span>'
+      + '<div class="menu"><button type="button" id="dropdownMain1" onclick="$(\'apply_link\').classList.toggle(\'show\')">Apply</button>'
+      + '<div id="apply_link"><ul><li onclick="$(\'apply_link\').classList.remove(\'show\');showM(\'confirmModal\')">Individual Application</li><li>Group Application</li></ul></div></div></div>'
+      + '<div class="page"><h2>Welcome（モック）</h2><p>拡張のデモのための架空のページです。右上の［Apply］から始まります。</p></div>';
+  },
+  disclaimer: function () {
+    return '<app-disclaimer><div class="page"><h2>Disclaimer（モック）</h2>'
+      + '<div id="border"><div><div>' + chk('Yes, I have read and understand the information, and agree to these terms.') + '</div></div></div>'
+      + '<h3>Travel Promotion Act（モック）</h3><div id="2collpaseTwoText"><div>' + chk('Yes, I have read and understand the information, and agree to these terms.') + '</div></div>'
+      + nav("show('applicant')") + '</div></app-disclaimer>';
+  },
+  applicant: function () {
+    return '<div class="page"><h2>Applicant / Passport Information（モック）</h2><div id="document-reader-container"></div>'
+      + '<div id="applicantForm"><form onsubmit="return false">'
+      + date3('issueDate', 'Issuance Date') + sel('day_expDate', 'Expiration Date（Day）', DAYS) + sel('month_expDate', 'Expiration Date（Month）', MONTHS) + sel('year_expDate', 'Expiration Date（Year）', YEARS)
+      + txt('birthCity', 'City of Birth') + sel('birthCountry', 'Country of Birth', COUNTRIES)
+      + '<app-other-citizenship-section>'
+      + '<div>' + yn('cit_now', 'Are you now, a citizen or national of any other country?') + sel('currentCitizenshipCountry_0', 'Country of Citizenship / Nationality', COUNTRIES) + sel('currentCitizenshipMethod_0', 'How did you acquire citizenship / nationality?', ['By Birth', 'Through Parents', 'Naturalized', 'Other']) + '</div>'
+      + '<div>' + yn('cit_past', 'Have you ever been a citizen or national of any other country?') + sel('pastCitizenshipCountry_0', 'Country of Citizenship / Nationality', COUNTRIES)
+      + sel('day_ctznshpFrom_0', 'Day(From)', DAYS) + sel('month_ctznshpFrom_0', 'Month(From)', MONTHS) + sel('year_ctznshpFrom_0', 'Year(From)', YEARS)
+      + sel('dayctznshpTo_0', 'Day(To)', DAYS) + sel('monthctznshpTo_0', 'Month(To)', MONTHS) + sel('yearctznshpTo_0', 'Year(To)', YEARS) + '</div>'
+      + '</app-other-citizenship-section>'
+      + txt('contactEmail', 'E-mail Address') + txt('contactEmailConfirm', 'Confirm E-mail Address')
+      + nav('applicantNext()') + '</form></div></div>';
+  },
+  personal: function () {
+    return '<app-personal-info><div class="page"><form onsubmit="return false"><h2>Personal Information（モック）</h2>'
+      + '<div id="aliasSection"><div>' + yn('alias', 'Are you known by any other names or aliases?') + '</div>' + txt('aliasLastName_0', 'Family Name') + txt('aliasFirstName_0', 'First (Given) Name') + '</div>'
+      + '<div id="addlTravelDocSection"><div>' + yn('addldoc', 'Have you ever been issued a passport or national identity card for travel by any other country?') + '</div></div>'
+      + '<h3>Contact Information</h3>' + addr('contactAddress')
+      + sel('type_contactPhone_0', 'Telephone Type', ['Home', 'Mobile', 'Work', 'Other']) + sel('cc_contactPhone_0', 'Country Code', CC) + txt('number_contactPhone_0', 'Phone Number')
+      + '<app-ge-section><div>' + yn('ge', 'Are you a member of the CBP Global Entry Program?') + '</div></app-ge-section>'
+      + '<h3>Parents</h3>' + txt('firstParentLastName', 'Family Name') + txt('firstParentFirstName', 'First (Given) Name') + txt('secondParentLastName', 'Family Name') + txt('secondParentFirstName', 'First (Given) Name')
+      + '<app-employment-section><div>' + yn('emp', 'Do you have a current or previous employer?') + '</div>'
+      + txt('jobTitle', 'Job Title') + txt('employerName', 'Employer Name') + addr('employerAddress') + sel('cc_employerPhone', 'Country Code', CC) + txt('number_employerPhone', 'Phone Number') + '</app-employment-section>'
+      + nav("show('travel')") + '</form></div></app-personal-info>';
+  },
+  travel: function () {
+    return '<app-travel-info><div class="page"><form onsubmit="return false"><h2>Travel Information（モック）</h2>'
+      + '<div class="q">' + yn('transit', 'Is your travel to the US occurring in transit to another country?') + '</div>'
+      + '<div><div><h3>U.S. Point of Contact</h3>' + txt('poc_name', 'Name') + addr('contactAddress', true) + sel('cc_contactPhone', 'Country Code', CC) + txt('number_contactPhone', 'Phone Number') + '</div>'
+      + '<div class="q">' + yn('sameaddr', 'Is your Address While in the U.S. same as the U.S. Point of Contact Address?') + '</div>'
+      + '<div>' + addr('usAddress', true) + '</div></div>'
+      + '<h3>Emergency Contact</h3>' + txt('emergencyFamilyName', 'Family Name') + txt('emergencyFirstName', 'First (Given) Name') + txt('emergencyEmail', 'E-mail Address') + sel('cc_emergencyPhone', 'Country Code', CC) + txt('number_emergencyPhone', 'Phone Number')
+      + nav("show('eligibility')") + '</form></div></app-travel-info>';
+  },
+  eligibility: function () {
+    var qs = ['Do you have a physical or mental disorder; or are you a drug abuser or addict?', 'Have you ever been arrested or convicted for a crime that resulted in serious damage?', 'Have you ever violated any law related to possessing, using, or distributing illegal drugs?',
+      'Do you seek to engage in or have you ever engaged in terrorist activities?', 'Have you ever committed fraud or misrepresented yourself or others to obtain a visa?', 'Are you currently seeking employment in the United States?',
+      'Have you ever been denied a U.S. visa you applied for with your current or previous passport?', 'Have you ever stayed in the United States longer than the admission period?', 'Have you traveled to, or been present in certain countries on or after March 1, 2011?'];
+    return '<app-eligibility><div class="page"><h2>Eligibility Questions（モック）</h2><div id="eligibility-section"><form onsubmit="return false">'
+      + qs.map(function (q, i) { return '<div class="q">' + yn('el' + i, (i + 1) + '. ' + q) + '</div>'; }).join('')
+      + '<div><div>' + chk('I, the applicant, hereby certify that I have read, or have had read to me, all of the questions and statements.') + '</div><div>' + chk('For third-parties submitting the application on behalf of the applicant.') + '</div></div>'
+      + nav("alert('（モック）この先の支払いの画面はありません。［SAVE AND EXIT］を押してください')") + '</form></div></div></app-eligibility>';
+  },
+  retrieve: function () {
+    var n = sessionStorage.getItem('mockEstaNo') || ('MOCK' + String(Math.floor(Math.random() * 1e8)).padStart(8, '0'));
+    sessionStorage.setItem('mockEstaNo', n);
+    return '<div class="page"><div id="retrieve"><h3>Application Number: ' + n + '</h3><p>（モック）申請は保存されました。値はどこへも送っていません。</p></div></div>';
+  },
+};
+function show(v) {
+  $('view').innerHTML = VIEWS[v]();
+  window.__mockState = { page: v };
+  document.documentElement.className = /^(personal|travel|eligibility|retrieve)$/.test(v) ? 'unseen' : 'seen';
+  Array.prototype.forEach.call(document.querySelectorAll('canvas.mosaic'), mosaic);
+  window.scrollTo(0, 0);
+  if (v === 'applicant') showM('uploadPassportModal');
+}
+// 写真の部品：本物は document-reader（開いた shadowRoot の中に input[type=file]）。ファイルが入ったら次のモーダルを開く
+if (!customElements.get('document-reader')) customElements.define('document-reader', class extends HTMLElement {
+  connectedCallback() {
+    if (this.shadowRoot) return;
+    var r = this.attachShadow({ mode: 'open' });
+    r.innerHTML = '<div style="border:2px dashed #8a97a8;padding:12px"><button type="button">Camera</button> <button type="button">Files</button> <input type="file" accept="image/jpeg,jpg,png,gif,bmp"></div>';
+    var kind = this.getAttribute('data-kind');
+    r.querySelector('input').addEventListener('change', function () { document.getElementById('document-reader-container').innerHTML = ''; showM(kind === 'selfie' ? 'selfieSuccessModal' : 'ocrSuccessModal'); });
+  }
+});
+function reader(kind) { $('document-reader-container').innerHTML = '<document-reader data-kind="' + kind + '"></document-reader>'; }
+var mrzCount = 0;
+function applicantNext() { if (!$('sendCode').dataset.after) { showM('verifyMrzModal'); } else { showM('sendCode'); } }
+function mrzOk() { hideM('verifyMrzModal'); $('sendCode').dataset.after = '1'; showM('alertModal'); }
+function codeOk() { if (($('eCode').value || '').length < 1) { alert('Enter the code'); return; } hideM('enterCode'); show('personal'); }
+function saveExit() { show('retrieve'); }
+function mosaic(c) {
+  var w = +c.getAttribute('width'), h = +c.getAttribute('height'), g = c.getContext('2d'), n = 6, cols = ['#112e51', '#ffffff', '#b22234', '#9e9e9e', '#c9b37e'], s = 3;
+  for (var y = 0; y < h; y += n) for (var x = 0; x < w; x += n) { s = (s * 9301 + 49297) % 233280; g.fillStyle = cols[s % cols.length]; g.fillRect(x, y, n - 1, n - 1); }
+}
+show('home');
+</script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>[モック] e-Visa 申請サイト（試験用・インドの手順の形）Details of Visa Sought</title>
+<!-- 作成：当方（Claude）2026-12-09。build.js が ../india/server.js の組み立てから作った架空のページ。値はどこへも送らない -->
+<style>.pageHeading2{background:#6c9bd2;color:#fff;font-weight:bold;padding:4px 10px;margin:14px 0 6px}
+.mock_tabs{margin:6px 0;font-size:13px}.mock_tabs span{display:inline-block;padding:3px 10px;margin-right:4px;border:1px solid #9bb7da;border-radius:3px;color:#335}
+.mock_tabs span.cur{background:#0D477C;color:#fff;border-color:#0D477C}.mock_msg{color:#0D477C;font-weight:bold;margin:8px 0}.mock_msg span span{color:#c00}
+.mock_err{color:#c00;font-weight:bold;margin:6px 0}</style>
+<link rel="stylesheet" href="vendor/jquery-ui.css">
+<link rel="stylesheet" href="vendor/chosen.css">
+<link rel="stylesheet" href="mock.css">
+<script src="vendor/jquery.js"></script>
+<script src="vendor/jquery-ui.js"></script>
+<script src="vendor/chosen.jquery.js"></script>
+<style>html::before{content:"【未観測・推定】このページは本物の画面を見ていません。Craft さんの手順の定義（XPath）から推定して作った架空のページです。本物と違う場合があります。値はどこへも送りません。";background:#6a1b9a}</style>
+</head>
+<body>
+<br>
+<form method="get" action="OtherDetails.html" onsubmit="return mockSubmit(this, event)" id="VisaDetails_form" autocomplete="off">
+<div class="wrapper">
+<div class="pageHeader"><canvas class="mosaic" width="96" height="48"></canvas><b>e-Visa（モック）</b></div>
+<div class="pageHeading1 text_center">e-Visa Application <a href="tvoa.html" style="color:#fff;float:right">Home</a></div>
+<div class="mock_tabs"><span class="">Registration</span><span class="">Applicant Details</span><span class="">Address Details</span><span class="cur">Visa Details</span><span class="">Other Details</span><span class="">Upload Image</span></div>
+<div class="mock_msg"><span>Temporary Application ID :</span> <span><span>J000000000M</span></span></div>
+<div class="pageHeading2">Details of Visa Sought</div>
+<div class="form_container" id="VisaDetailsContainer">
+<div class="pageHeading2">Details of Visa Sought</div>
+<div class="row">
+  <div class="col-1 mandatory" title="Places to be visited">Places to be visited</div>
+  <div class="col-2"><input type="text" name="placesToBeVisited1_id" id="placesToBeVisited1_id" size="40" maxlength="100" value=""></div>
+  <div class="col-3"></div>
+</div>
+<div class="row">
+  <div class="col-1" title="Places to be visited line 2">Places to be visited line 2</div>
+  <div class="col-2"><input type="text" name="placesToBeVisited2_id" id="placesToBeVisited2_id" size="40" maxlength="100" value=""></div>
+  <div class="col-3"></div>
+</div>
+<div class="row">
+  <div class="col-1 mandatory" title="Have you booked any room in Hotel/Resort etc. through any Tour Operator?">Have you booked any room in Hotel/Resort etc. through any Tour Operator?</div>
+  <div class="col-2"><input type="radio" name="haveYouBookedRoomInHotel_yes_id_grp" id="haveYouBookedRoomInHotel_yes_id" value="YES" style="width:auto;border:none"> Yes
+      <input type="radio" name="haveYouBookedRoomInHotel_yes_id_grp" id="haveYouBookedRoomInHotel_no_id" value="NO" style="width:auto;border:none"> No</div>
+  <div class="col-3"></div>
+</div>
+<div class="pageHeading2">Details of Purpose</div>
+<div class="row">
+  <div class="col-1 mandatory" title="Nature of Business/Product (Details of the Applicants Company)">Nature of Business/Product (Details of the Applicants Company)</div>
+  <div class="col-2"><input type="text" name="visa_serreq_id_23" id="visa_serreq_id_23" size="40" maxlength="100" value=""></div>
+  <div class="col-3"></div>
+</div>
+<div class="row">
+  <div class="col-1 mandatory" title="Name (Details of the Applicants Company)">Name (Details of the Applicants Company)</div>
+  <div class="col-2"><input type="text" name="visa_serreq_id_19" id="visa_serreq_id_19" size="40" maxlength="100" value=""></div>
+  <div class="col-3"></div>
+</div>
+<div class="row">
+  <div class="col-1 mandatory" title="Address, Phone no (Details of the Applicants Company)">Address, Phone no (Details of the Applicants Company)</div>
+  <div class="col-2"><input type="text" name="visa_serreq_id_21" id="visa_serreq_id_21" size="40" maxlength="100" value=""></div>
+  <div class="col-3"></div>
+</div>
+<div class="row">
+  <div class="col-1" title="Website (Details of the Applicants Company)">Website (Details of the Applicants Company)</div>
+  <div class="col-2"><input type="text" name="visa_serreq_id_22" id="visa_serreq_id_22" size="40" maxlength="100" value=""></div>
+  <div class="col-3"></div>
+</div>
+<div class="row">
+  <div class="col-1" title="Name (Details of Indian Firm)">Name (Details of Indian Firm)</div>
+  <div class="col-2"><input type="text" name="visa_serreq_id_80" id="visa_serreq_id_80" size="40" maxlength="100" value=""></div>
+  <div class="col-3"></div>
+</div>
+<div class="row">
+  <div class="col-1" title="Address, Phone no (Details of Indian Firm)">Address, Phone no (Details of Indian Firm)</div>
+  <div class="col-2"><input type="text" name="visa_serreq_id_81" id="visa_serreq_id_81" size="40" maxlength="100" value=""></div>
+  <div class="col-3"></div>
+</div>
+<div class="row">
+  <div class="col-1" title="Website (Details of Indian Firm)">Website (Details of Indian Firm)</div>
+  <div class="col-2"><input type="text" name="visa_serreq_id_29" id="visa_serreq_id_29" size="40" maxlength="100" value=""></div>
+  <div class="col-3"></div>
+</div>
+<div class="pageHeading2">Other Details</div>
+<div class="row">
+  <div class="col-1" title="Expected Port of Exit from India">Expected Port of Exit from India</div>
+  <div class="col-2"><select name="exitpoint" id="exitpoint"><option value="">Select</option><option value="AHMEDABAD AIRPORT">AHMEDABAD AIRPORT</option><option value="AMRITSAR AIRPORT">AMRITSAR AIRPORT</option><option value="BAGDOGRA AIRPORT">BAGDOGRA AIRPORT</option><option value="BENGALURU AIRPORT">BENGALURU AIRPORT</option><option value="BHUBANESHWAR AIRPORT">BHUBANESHWAR AIRPORT</option><option value="CALICUT AIRPORT">CALICUT AIRPORT</option><option value="CHANDIGARH AIRPORT">CHANDIGARH AIRPORT</option><option value="CHENNAI AIRPORT">CHENNAI AIRPORT</option><option value="CHENNAI SEAPORT">CHENNAI SEAPORT</option><option value="COCHIN AIRPORT">COCHIN AIRPORT</option><option value="COCHIN SEAPORT">COCHIN SEAPORT</option><option value="COIMBATORE AIRPORT">COIMBATORE AIRPORT</option><option value="DELHI AIRPORT">DELHI AIRPORT</option><option value="GAYA AIRPORT">GAYA AIRPORT</option><option value="GOA AIRPORT(DABOLIM)">GOA AIRPORT(DABOLIM)</option><option value="GOA AIRPORT (MOPA)">GOA AIRPORT (MOPA)</option><option value="GOA SEAPORT">GOA SEAPORT</option><option value="GUWAHATI AIRPORT">GUWAHATI AIRPORT</option><option value="HYDERABAD AIRPORT">HYDERABAD AIRPORT</option><option value="INDORE AIRPORT">INDORE AIRPORT</option><option value="JAIPUR AIRPORT">JAIPUR AIRPORT</option><option value="KANNUR AIRPORT">KANNUR AIRPORT</option><option value="KOLKATA AIRPORT">KOLKATA AIRPORT</option><option value="LUCKNOW AIRPORT">LUCKNOW AIRPORT</option><option value="MADURAI AIRPORT">MADURAI AIRPORT</option><option value="MANGALORE AIRPORT">MANGALORE AIRPORT</option><option value="MANGALORE SEAPORT">MANGALORE SEAPORT</option><option value="MUMBAI AIRPORT">MUMBAI AIRPORT</option><option value="MUMBAI SEAPORT">MUMBAI SEAPORT</option><option value="NAGPUR AIRPORT">NAGPUR AIRPORT</option><option value="PORTBLAIR AIRPORT">PORTBLAIR AIRPORT</option><option value="PORT BLAIR SEAPORT">PORT BLAIR SEAPORT</option><option value="PUNE AIRPORT">PUNE AIRPORT</option><option value="SURAT AIRPORT">SURAT AIRPORT</option><option value="TIRUCHIRAPALLI AIRPORT">TIRUCHIRAPALLI AIRPORT</option><option value="TRIVANDRUM AIRPORT">TRIVANDRUM AIRPORT</option><option value="VARANASI AIRPORT">VARANASI AIRPORT</option><option value="VISHAKHAPATNAM AIRPORT">VISHAKHAPATNAM AIRPORT</option></select></div>
+  <div class="col-3"></div>
+</div>
+<div class="pageHeading2">Previous Visa/Currently valid Visa Details</div>
+<div class="row">
+  <div class="col-1 mandatory" title="Have you ever visited India before?">Have you ever visited India before?</div>
+  <div class="col-2"><input type="radio" name="old_visa_flag1_grp" id="old_visa_flag1" value="YES" style="width:auto;border:none"> Yes
+      <input type="radio" name="old_visa_flag1_grp" id="old_visa_flag2" value="NO" style="width:auto;border:none"> No</div>
+  <div class="col-3"></div>
+</div>
+<div class="row" data-cond-type="radio" data-cond-id="old_visa_flag1" style="display:none">
+  <div class="col-1" title="Address1">Address1</div>
+  <div class="col-2"><input type="text" name="prv_visit_add1" id="prv_visit_add1" size="40" maxlength="100" value=""></div>
+  <div class="col-3"></div>
+</div>
+<div class="row" data-cond-type="radio" data-cond-id="old_visa_flag1" style="display:none">
+  <div class="col-1" title="Address2">Address2</div>
+  <div class="col-2"><input type="text" name="prv_visit_add2" id="prv_visit_add2" size="40" maxlength="100" value=""></div>
+  <div class="col-3"></div>
+</div>
+<div class="row" data-cond-type="radio" data-cond-id="old_visa_flag1" style="display:none">
+  <div class="col-1" title="Address3">Address3</div>
+  <div class="col-2"><input type="text" name="prv_visit_add3" id="prv_visit_add3" size="40" maxlength="100" value=""></div>
+  <div class="col-3"></div>
+</div>
+<div class="row" data-cond-type="radio" data-cond-id="old_visa_flag1" style="display:none">
+  <div class="col-1" title="Cities previously visited in India">Cities previously visited in India</div>
+  <div class="col-2"><input type="text" name="visited_city" id="visited_city" size="40" maxlength="100" value=""></div>
+  <div class="col-3"></div>
+</div>
+<div class="row" data-cond-type="radio" data-cond-id="old_visa_flag1" style="display:none">
+  <div class="col-1" title="Last Indian Visa No/Currently valid Indian Visa No.">Last Indian Visa No/Currently valid Indian Visa No.</div>
+  <div class="col-2"><input type="text" name="old_visa_no" id="old_visa_no" size="40" maxlength="100" value=""></div>
+  <div class="col-3"></div>
+</div>
+<div class="row" data-cond-type="radio" data-cond-id="old_visa_flag1" style="display:none">
+  <div class="col-1" title="Type of Visa">Type of Visa</div>
+  <div class="col-2"><select name="old_visa_type_id" id="old_visa_type_id"><option value="">Select</option><option value="BUSINESS VISA">BUSINESS VISA</option><option value="CONFERENCE VISA">CONFERENCE VISA</option><option value="DIPLOMATIC VISA">DIPLOMATIC VISA</option><option value="e-Visa">e-Visa</option><option value="TOURIST VISA">TOURIST VISA</option><option value="AYUSH VISA">AYUSH VISA</option><option value="DOUBLE ENTRY">DOUBLE ENTRY</option><option value="EMPLOYMENT  VISA">EMPLOYMENT  VISA</option><option value="ENTRY VISA">ENTRY VISA</option><option value="FAMILY VISA">FAMILY VISA</option><option value="FILM VISA">FILM VISA</option><option value="JOURNALIST VISA">JOURNALIST VISA</option><option value="MEDICAL VISA">MEDICAL VISA</option><option value="MISCELLANEOUS VISA">MISCELLANEOUS VISA</option><option value="MISSIONARY VISA">MISSIONARY VISA</option><option value="MOUNTAINEERING VISA">MOUNTAINEERING VISA</option><option value="OFFICIAL VISA">OFFICIAL VISA</option><option value="PILGRIMES VISA">PILGRIMES VISA</option><option value="STUDENT VISA">STUDENT VISA</option><option value="TRANSIT VISA">TRANSIT VISA</option><option value="UN DIPLOMAT">UN DIPLOMAT</option><option value="UN OFFICIAL">UN OFFICIAL</option><option value="VISIT VISA">VISIT VISA</option><option value="WORK VISA">WORK VISA</option></select></div>
+  <div class="col-3"></div>
+</div>
+<div class="row" data-cond-type="radio" data-cond-id="old_visa_flag1" style="display:none">
+  <div class="col-1" title="Place of Issue">Place of Issue</div>
+  <div class="col-2"><input type="text" name="oldvisaissueplace" id="oldvisaissueplace" size="40" maxlength="100" value=""></div>
+  <div class="col-3"></div>
+</div>
+<div class="row" data-cond-type="radio" data-cond-id="old_visa_flag1" style="display:none">
+  <div class="col-1" title="Date of Issue">Date of Issue</div>
+  <div class="col-2"><input type="text" name="oldvisaissuedate" id="oldvisaissuedate" size="10" class="mock-date" value=""></div>
+  <div class="col-3">(DD/MM/YYYY)</div>
+</div>
+<div class="row">
+  <div class="col-1 mandatory" title="Has permission to visit or to extend stay in India previously been refused?">Has permission to visit or to extend stay in India previously been refused?</div>
+  <div class="col-2"><input type="radio" name="refuse_flag1_grp" id="refuse_flag1" value="YES" style="width:auto;border:none"> Yes
+      <input type="radio" name="refuse_flag1_grp" id="refuse_flag2" value="NO" style="width:auto;border:none"> No</div>
+  <div class="col-3"></div>
+</div>
+<div class="row" data-cond-type="radio" data-cond-id="refuse_flag1" style="display:none">
+  <div class="col-1" title="If so, when and by whom (Mention Control No. and date also)">If so, when and by whom (Mention Control No. and date also)</div>
+  <div class="col-2"><input type="text" name="refuse_details" id="refuse_details" size="40" maxlength="100" value=""></div>
+  <div class="col-3"></div>
+</div>
+<div class="pageHeading2">Other Information</div>
+<div class="row">
+  <div class="col-1" title="Countries Visited in Last 10 years">Countries Visited in Last 10 years</div>
+  <div class="col-2"><select name="country_visited" id="country_visited" class="chosen-select" multiple data-placeholder="Select Countries"><option value="AFGHANISTAN">AFGHANISTAN</option><option value="ALAND ISLANDS">ALAND ISLANDS</option><option value="ALBANIA">ALBANIA</option><option value="ALGERIA">ALGERIA</option><option value="AMERICAN SAMOA">AMERICAN SAMOA</option><option value="ANDORRA">ANDORRA</option><option value="ANGOLA">ANGOLA</option><option value="ANGUILLA">ANGUILLA</option><option value="ANTARTICA">ANTARTICA</option><option value="ANTIGUA AND BARBUDA">ANTIGUA AND BARBUDA</option><option value="ARGENTINA">ARGENTINA</option><option value="ARMENIA">ARMENIA</option><option value="ARUBA">ARUBA</option><option value="AUSTRALIA">AUSTRALIA</option><option value="AUSTRIA">AUSTRIA</option><option value="AZERBAIJAN">AZERBAIJAN</option><option value="BAHAMAS">BAHAMAS</option><option value="BAHRAIN">BAHRAIN</option><option value="BANGLADESH">BANGLADESH</option><option value="BARBADOS">BARBADOS</option><option value="BELARUS">BELARUS</option><option value="BELGIUM">BELGIUM</option><option value="BELIZE">BELIZE</option><option value="BENIN">BENIN</option><option value="BERMUDA">BERMUDA</option><option value="BHUTAN">BHUTAN</option><option value="BOLIVIA">BOLIVIA</option><option value="BOSNIA AND HERZEGOVINA">BOSNIA AND HERZEGOVINA</option><option value="BOTSWANA">BOTSWANA</option><option value="BOUVET ISLAND">BOUVET ISLAND</option><option value="BRAZIL">BRAZIL</option><option value="BRITISH INDIAN OCEAN TERRITORY">BRITISH INDIAN OCEAN TERRITORY</option><option value="BRUNEI">BRUNEI</option><option value="BULGARIA">BULGARIA</option><option value="BURKINA FASO">BURKINA FASO</option><option value="BURUNDI">BURUNDI</option><option value="CAMBODIA">CAMBODIA</option><option value="CAMEROON">CAMEROON</option><option value="CANADA">CANADA</option><option value="CAPE VERDE">CAPE VERDE</option><option value="CARRIBEAN COMMUNITY">CARRIBEAN COMMUNITY</option><option value="CAYMAN ISLANDS">CAYMAN ISLANDS</option><option value="CENTRAL AFRICAN REPUBLIC">CENTRAL AFRICAN REPUBLIC</option><option value="CHAD">CHAD</option><option value="CHILE">CHILE</option><option value="CHINA-CHINA">CHINA-CHINA</option><option value="CHINA- SAR HONGKONG">CHINA- SAR HONGKONG</option><option value="CHINA- SAR MACAU">CHINA- SAR MACAU</option><option value="CHRISTMAS ISLANDS">CHRISTMAS ISLANDS</option><option value="COCOS (KEELING) ISLANDS">COCOS (KEELING) ISLANDS</option><option value="COLOMBIA">COLOMBIA</option><option value="COMOROS">COMOROS</option><option value="CONGO">CONGO</option><option value="CONGO (DEMOCRATIC REPUBLIC OF)">CONGO (DEMOCRATIC REPUBLIC OF)</option><option value="COOK ISLANDS">COOK ISLANDS</option><option value="COSTA RICA">COSTA RICA</option><option value="COTE D\'IVOIRE">COTE D\'IVOIRE</option><option value="CROATIA">CROATIA</option><option value="CUBA">CUBA</option><option value="CYPRUS">CYPRUS</option><option value="CZECH REPUBLIC">CZECH REPUBLIC</option><option value="DEMOCRATIC PEOPLE\'S REPUBLIC OF KOREA">DEMOCRATIC PEOPLE\'S REPUBLIC OF KOREA</option><option value="DENMARK">DENMARK</option><option value="DJIBOUTI">DJIBOUTI</option><option value="DOMINICA">DOMINICA</option><option value="DOMINICAN REPUBLIC">DOMINICAN REPUBLIC</option><option value="EAST TIMOR (DEMOCRATIC REPUBLIC OF)">EAST TIMOR (DEMOCRATIC REPUBLIC OF)</option><option value="ECUADOR">ECUADOR</option><option value="EGYPT">EGYPT</option><option value="EL SALVADOR">EL SALVADOR</option><option value="EQUATORIAL GUINEA">EQUATORIAL GUINEA</option><option value="ERITREA">ERITREA</option><option value="ESTONIA">ESTONIA</option><option value="ESWATINI">ESWATINI</option><option value="ETHIOPIA">ETHIOPIA</option><option value="FALKLAND ISLANDS (MALVINES)">FALKLAND ISLANDS (MALVINES)</option><option value="FAROE ISLANDS">FAROE ISLANDS</option><option value="FIJI">FIJI</option><option value="FINLAND">FINLAND</option><option value="FRANCE">FRANCE</option><option value="FRANCE METROPOLITAN">FRANCE METROPOLITAN</option><option value="FRENCH GUIANA">FRENCH GUIANA</option><option value="FRENCH POLYNESIA">FRENCH POLYNESIA</option><option value="FRENCH SOUTHERN TERRITORIES">FRENCH SOUTHERN TERRITORIES</option><option value="GABON">GABON</option><option value="GAMBIA">GAMBIA</option><option value="GEORGIA">GEORGIA</option><option value="GERMANY">GERMANY</option><option value="GHANA">GHANA</option><option value="GIBRALTAR">GIBRALTAR</option><option value="GREECE">GREECE</option><option value="GREENLAND">GREENLAND</option><option value="GRENADA">GRENADA</option><option value="GUADELOUPE">GUADELOUPE</option><option value="GUAM">GUAM</option><option value="GUATEMALA">GUATEMALA</option><option value="GUERNSEY">GUERNSEY</option><option value="GUINEA">GUINEA</option><option value="GUINEA-BISSAU">GUINEA-BISSAU</option><option value="GUYANA">GUYANA</option><option value="HAITI">HAITI</option><option value="HEARD AND MCDONALD ISLANDS">HEARD AND MCDONALD ISLANDS</option><option value="HONDURAS">HONDURAS</option><option value="HUNGARY">HUNGARY</option><option value="ICELAND">ICELAND</option><option value="INDIA">INDIA</option><option value="INDONESIA">INDONESIA</option><option value="IRAN">IRAN</option><option value="IRAQ">IRAQ</option><option value="IRELAND">IRELAND</option><option value="ISLE OF MAN">ISLE OF MAN</option><option value="ISRAEL">ISRAEL</option><option value="ITALY">ITALY</option><option value="JAMAICA">JAMAICA</option><option value="JAPAN">JAPAN</option><option value="JERSEY">JERSEY</option><option value="JORDAN">JORDAN</option><option value="KAZAKHSTAN">KAZAKHSTAN</option><option value="KENYA">KENYA</option><option value="KIRIBATI">KIRIBATI</option><option value="KUWAIT">KUWAIT</option><option value="KYRGYZSTAN">KYRGYZSTAN</option><option value="LAOS">LAOS</option><option value="LATVIA">LATVIA</option><option value="LEBANON">LEBANON</option><option value="LESOTHO">LESOTHO</option><option value="LIBERIA">LIBERIA</option><option value="LIBYA">LIBYA</option><option value="LIECHTENSTEIN">LIECHTENSTEIN</option><option value="LITHUANIA">LITHUANIA</option><option value="LUXEMBOURG">LUXEMBOURG</option><option value="MADAGASCAR">MADAGASCAR</option><option value="MALAWI">MALAWI</option><option value="MALAYSIA">MALAYSIA</option><option value="MALDIVES">MALDIVES</option><option value="MALI">MALI</option><option value="MALTA">MALTA</option><option value="MARSHALL ISLANDS">MARSHALL ISLANDS</option><option value="MARTINIQUE">MARTINIQUE</option><option value="MAURITANIA">MAURITANIA</option><option value="MAURITIUS">MAURITIUS</option><option value="MAYOTTE">MAYOTTE</option><option value="MEXICO">MEXICO</option><option value="MICRONESIA (FEDERATED STATES OF)">MICRONESIA (FEDERATED STATES OF)</option><option value="MOLDOVA">MOLDOVA</option><option value="MONACO">MONACO</option><option value="MONGOLIA">MONGOLIA</option><option value="MONTENEGRO">MONTENEGRO</option><option value="MONTSERRAT">MONTSERRAT</option><option value="MOROCCO">MOROCCO</option><option value="MOZAMBIQUE">MOZAMBIQUE</option><option value="MYANMAR">MYANMAR</option><option value="NAMIBIA">NAMIBIA</option><option value="NAURU">NAURU</option><option value="NEPAL">NEPAL</option><option value="NETHERLANDS">NETHERLANDS</option><option value="NETHERLANDS ANTILLES">NETHERLANDS ANTILLES</option><option value="NEUTRAL ZONE">NEUTRAL ZONE</option><option value="NEW CALEDONIA">NEW CALEDONIA</option><option value="NEW ZEALAND">NEW ZEALAND</option><option value="NICARAGUA">NICARAGUA</option><option value="NIGER">NIGER</option><option value="NIGERIA">NIGERIA</option><option value="NIUE ISLAND">NIUE ISLAND</option><option value="NORFOLK ISLAND">NORFOLK ISLAND</option><option value="NORTHERN MARIANA ISLANDS">NORTHERN MARIANA ISLANDS</option><option value="NORWAY">NORWAY</option><option value="OMAN">OMAN</option><option value="OTHERS">OTHERS</option><option value="PAKISTAN">PAKISTAN</option><option value="PALAU">PALAU</option><option value="PALESTINE">PALESTINE</option><option value="PANAMA">PANAMA</option><option value="PAPUA NEW GUINEA">PAPUA NEW GUINEA</option><option value="PARAGUAY">PARAGUAY</option><option value="PERSON OF UNSPECIFIED NATIONALITY">PERSON OF UNSPECIFIED NATIONALITY</option><option value="PERU">PERU</option><option value="PHILIPPINES">PHILIPPINES</option><option value="PITCAIRN">PITCAIRN</option><option value="POLAND">POLAND</option><option value="PORTUGAL">PORTUGAL</option><option value="PUERTO RICO">PUERTO RICO</option><option value="QATAR">QATAR</option><option value="REFUGEE">REFUGEE</option><option value="REFUGEE(NON-CONVENTIONAL)">REFUGEE(NON-CONVENTIONAL)</option><option value="REPUBLIC OF KOREA">REPUBLIC OF KOREA</option><option value="REPUBLIC OF NORTH MACEDONIA">REPUBLIC OF NORTH MACEDONIA</option><option value="REUNION">REUNION</option><option value="ROMANIA">ROMANIA</option><option value="RUSSIAN FEDERATION">RUSSIAN FEDERATION</option><option value="RWANDA">RWANDA</option><option value="SAINT HELENA">SAINT HELENA</option><option value="SAINT KITTS AND NEVIS">SAINT KITTS AND NEVIS</option><option value="SAINT LUCIA">SAINT LUCIA</option><option value="SAINT PIERRE AND MIQUELON">SAINT PIERRE AND MIQUELON</option><option value="SAINT VINCENT AND THE GRENADINES">SAINT VINCENT AND THE GRENADINES</option><option value="SAN MARINO">SAN MARINO</option><option value="SAO TOME AND PRINCIPE">SAO TOME AND PRINCIPE</option><option value="SAUDI ARABIA">SAUDI ARABIA</option><option value="SENEGAL">SENEGAL</option><option value="SERBIA">SERBIA</option><option value="SEYCHELLES">SEYCHELLES</option><option value="SIERRA LEONE">SIERRA LEONE</option><option value="SINGAPORE">SINGAPORE</option><option value="SLOVAKIA">SLOVAKIA</option><option value="SLOVENIA">SLOVENIA</option><option value="SOLOMON ISLANDS">SOLOMON ISLANDS</option><option value="SOMALIA">SOMALIA</option><option value="SOUTH AFRICA">SOUTH AFRICA</option><option value="SOUTH GEORGIA AND SOUTH SANDWICH ISLANDS">SOUTH GEORGIA AND SOUTH SANDWICH ISLANDS</option><option value="SOUTH SUDAN">SOUTH SUDAN</option><option value="SOVEREIGN MILITARY ORDER OF MALTA">SOVEREIGN MILITARY ORDER OF MALTA</option><option value="SPAIN">SPAIN</option><option value="SRI LANKA">SRI LANKA</option><option value="STATELESS">STATELESS</option><option value="SUDAN">SUDAN</option><option value="SURINAME">SURINAME</option><option value="SVALBARD AND JAN MAYEN ISLANDS">SVALBARD AND JAN MAYEN ISLANDS</option><option value="SWEDEN">SWEDEN</option><option value="SWITZERLAND">SWITZERLAND</option><option value="SYRIAN ARAB REPUBLIC">SYRIAN ARAB REPUBLIC</option><option value="TAIWAN">TAIWAN</option><option value="TAJIKISTAN">TAJIKISTAN</option><option value="TANZANIA">TANZANIA</option><option value="THAILAND">THAILAND</option><option value="TIBET">TIBET</option><option value="TOGO">TOGO</option><option value="TOKELAU">TOKELAU</option><option value="TONGA">TONGA</option><option value="TRINIDAD AND TOBAGO">TRINIDAD AND TOBAGO</option><option value="TUNISIA">TUNISIA</option><option value="TURKEY">TURKEY</option><option value="TURKMENISTAN">TURKMENISTAN</option><option value="TURKS AND CAICOS ISL">TURKS AND CAICOS ISL</option><option value="TUVALU">TUVALU</option><option value="UGANDA">UGANDA</option><option value="UK BRITISH DEPENDENT TERRITORIES CITIZEN">UK BRITISH DEPENDENT TERRITORIES CITIZEN</option><option value="UK BRITISH NATIONAL(OVERSEES)">UK BRITISH NATIONAL(OVERSEES)</option><option value="UK BRITISH OVERSEES CITIZEN">UK BRITISH OVERSEES CITIZEN</option><option value="UK BRITISH PROTECTED PERSON">UK BRITISH PROTECTED PERSON</option><option value="UK BRITISH SUBJECT">UK BRITISH SUBJECT</option><option value="UKRAINE">UKRAINE</option><option value="UNITED ARAB EMIRATES">UNITED ARAB EMIRATES</option><option value="UNITED KINGDOM">UNITED KINGDOM</option><option value="UNITED NATIONS ORGANIZATION">UNITED NATIONS ORGANIZATION</option><option value="UNITED NATIONS SPECIALIZED AGENCY">UNITED NATIONS SPECIALIZED AGENCY</option><option value="UNITED STATES MINOR OUTLYING ISLANDS">UNITED STATES MINOR OUTLYING ISLANDS</option><option value="UNITED STATES OF AMERICA">UNITED STATES OF AMERICA</option><option value="URUGUAY">URUGUAY</option><option value="UZBEKISTAN">UZBEKISTAN</option><option value="VANUATU">VANUATU</option><option value="VATICAN CITY STATE ( HOLY SEE)">VATICAN CITY STATE ( HOLY SEE)</option><option value="VENEZUELA">VENEZUELA</option><option value="VIETNAM">VIETNAM</option><option value="VIRGIN ISLANDS (BRITISH)">VIRGIN ISLANDS (BRITISH)</option><option value="VIRGIN ISLANDS (US)">VIRGIN ISLANDS (US)</option><option value="WALLIS AND FUTUNA ISLANDS">WALLIS AND FUTUNA ISLANDS</option><option value="WESTERN SAHARA">WESTERN SAHARA</option><option value="WEST SAMOA">WEST SAMOA</option><option value="YEMEN">YEMEN</option><option value="ZAMBIA">ZAMBIA</option><option value="ZIMBABWE">ZIMBABWE</option></select></div>
+  <div class="col-3"></div>
+</div>
+<div class="row">
+  <div class="col-1 mandatory" title="Have you visited SAARC countries (except your own country) during last 3 years?">Have you visited SAARC countries (except your own country) during last 3 years?</div>
+  <div class="col-2"><input type="radio" name="saarc_flag1_grp" id="saarc_flag1" value="YES" style="width:auto;border:none"> Yes
+      <input type="radio" name="saarc_flag1_grp" id="saarc_flag2" value="NO" style="width:auto;border:none"> No</div>
+  <div class="col-3"></div>
+</div>
+<div class="help_note" style="display:none"></div>
+<div class="help_note" style="display:none"></div>
+<div class="row" id="saarc_block" data-cond-type="radio" data-cond-id="saarc_flag1" style="display:none"><div>
+  <div class="row"><div class="col-1 mandatory">Name of SAARC country</div><div class="col-2 mandatory">Year</div><div class="col-3 mandatory">No. of visits</div></div>
+  <div class="row saarc_row"><div class="col-1"><select name="saarcCountry1" id="saarcCountry1"><option value="">Select</option><option value="AFGHANISTAN">AFGHANISTAN</option><option value="BANGLADESH">BANGLADESH</option><option value="BHUTAN">BHUTAN</option><option value="MALDIVES">MALDIVES</option><option value="NEPAL">NEPAL</option><option value="PAKISTAN">PAKISTAN</option><option value="SRI LANKA">SRI LANKA</option></select></div><div class="col-2"><select name="saarcYear1" id="saarcYear1"><option value="">Select</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option></select></div><div class="col-3"><input type="text" name="saarcVisitNo1" id="saarcVisitNo1" size="5"></div></div>
+  <div id="saarc_more"></div>
+  <div class="row"><input type="button" value="Add Row" class="btn" onclick="mockAddSaarc()"> <input type="button" value="Delete Row" class="btn" onclick="mockDelSaarc()"></div>
+</div></div>
+<script>window.__saarc = {"countries":["AFGHANISTAN","BANGLADESH","BHUTAN","MALDIVES","NEPAL","PAKISTAN","SRI LANKA"],"years":["2026","2025","2024","2023"]};</script>
+<div class="pageHeading2">Reference</div>
+<div class="row">
+  <div class="col-1 mandatory" title="Reference Name in India">Reference Name in India</div>
+  <div class="col-2"><input type="text" name="nameofsponsor_ind" id="nameofsponsor_ind" size="40" maxlength="100" value=""></div>
+  <div class="col-3"></div>
+</div>
+<div class="row">
+  <div class="col-1 mandatory" title="Address1">Address1</div>
+  <div class="col-2"><input type="text" name="add1ofsponsor_ind" id="add1ofsponsor_ind" size="40" maxlength="100" value=""></div>
+  <div class="col-3"></div>
+</div>
+<div class="row">
+  <div class="col-1" title="Address2">Address2</div>
+  <div class="col-2"><input type="text" name="add2ofsponsor_ind" id="add2ofsponsor_ind" size="40" maxlength="100" value=""></div>
+  <div class="col-3"></div>
+</div>
+<div class="row">
+  <div class="col-1 mandatory" title="State">State</div>
+  <div class="col-2"><select name="stateofsponsor_ind" id="stateofsponsor_ind"><option value="">Select</option><option value="CHANDIGARH">CHANDIGARH</option><option value="ANDAMAN AND NICOBAR ISLANDS">ANDAMAN AND NICOBAR ISLANDS</option><option value="ANDHRA PRADESH">ANDHRA PRADESH</option><option value="ARUNACHAL PRADESH">ARUNACHAL PRADESH</option><option value="ASSAM">ASSAM</option><option value="BIHAR">BIHAR</option><option value="CHHATTISGARH">CHHATTISGARH</option><option value="DELHI">DELHI</option><option value="GOA">GOA</option><option value="GUJARAT">GUJARAT</option><option value="HARYANA">HARYANA</option><option value="HIMACHAL PRADESH">HIMACHAL PRADESH</option><option value="JAMMU AND KASHMIR">JAMMU AND KASHMIR</option><option value="JHARKHAND">JHARKHAND</option><option value="KARNATAKA">KARNATAKA</option><option value="KERALA">KERALA</option><option value="MADHYA PRADESH">MADHYA PRADESH</option><option value="MAHARASHTRA">MAHARASHTRA</option><option value="MANIPUR">MANIPUR</option><option value="MEGHALAYA">MEGHALAYA</option><option value="MIZORAM">MIZORAM</option><option value="NAGALAND">NAGALAND</option><option value="ORISSA">ORISSA</option><option value="PONDICHERRY">PONDICHERRY</option><option value="PUNJAB">PUNJAB</option><option value="RAJASTHAN">RAJASTHAN</option><option value="SIKKIM">SIKKIM</option><option value="TAMIL NADU">TAMIL NADU</option><option value="TRIPURA">TRIPURA</option><option value="UTTAR PRADESH">UTTAR PRADESH</option><option value="WEST BENGAL">WEST BENGAL</option><option value="DADRA NAGAR HAVELI">DADRA NAGAR HAVELI</option><option value="LAKSHADWEEP">LAKSHADWEEP</option><option value="TELANGANA">TELANGANA</option><option value="UTTARAKHAND">UTTARAKHAND</option><option value="LADAKH">LADAKH</option><option value="DADRA NAGAR HAVELI AND DAMAN AND DIU">DADRA NAGAR HAVELI AND DAMAN AND DIU</option></select></div>
+  <div class="col-3"></div>
+</div>
+<div class="row">
+  <div class="col-1 mandatory" title="District">District</div>
+  <div class="col-2"><select name="districtofsponsor_ind" id="districtofsponsor_ind"><option value="">Select</option><option value="ADILABAD">ADILABAD</option><option value="AGAR MALWA">AGAR MALWA</option><option value="AGRA">AGRA</option><option value="AHMEDABAD">AHMEDABAD</option><option value="AHMEDNAGAR">AHMEDNAGAR</option><option value="AIZAWL">AIZAWL</option><option value="AJMER">AJMER</option><option value="AKOLA">AKOLA</option><option value="ALAPPUZHA">ALAPPUZHA</option><option value="ALIGARH">ALIGARH</option><option value="ALIPURDUAR">ALIPURDUAR</option><option value="ALIRAJPUR">ALIRAJPUR</option><option value="ALLAHABAD">ALLAHABAD</option><option value="ALLURI SEETHA RAMA RAJU">ALLURI SEETHA RAMA RAJU</option><option value="ALMORA">ALMORA</option><option value="ALWAR">ALWAR</option><option value="AMALAPURAM">AMALAPURAM</option><option value="AMBALA">AMBALA</option><option value="AMBEDKAR NAGAR">AMBEDKAR NAGAR</option><option value="AMETHI">AMETHI</option><option value="AMRAVATI">AMRAVATI</option><option value="AMRELI">AMRELI</option><option value="AMRITSAR">AMRITSAR</option><option value="ANAKAPALLI">ANAKAPALLI</option><option value="ANAKAPALLI">ANAKAPALLI</option><option value="ANAND">ANAND</option><option value="ANANTHAPURAMU">ANANTHAPURAMU</option><option value="ANANTNAG">ANANTNAG</option><option value="ANGUL">ANGUL</option><option value="ANJAW">ANJAW</option><option value="ANNAMAYYA">ANNAMAYYA</option><option value="ANUPGARH">ANUPGARH</option><option value="ANUPPUR">ANUPPUR</option><option value="ARARIA">ARARIA</option><option value="ARAVALI">ARAVALI</option><option value="ARIYALUR">ARIYALUR</option><option value="ARWAL">ARWAL</option><option value="ASHOKNAGAR">ASHOKNAGAR</option><option value="AURAIYA">AURAIYA</option><option value="AURANGABAD">AURANGABAD</option><option value="AURANGABAD">AURANGABAD</option><option value="AZAMGARH">AZAMGARH</option><option value="BADAUN">BADAUN</option><option value="BAGALKOT">BAGALKOT</option><option value="BAGESHWAR">BAGESHWAR</option><option value="BAGHPAT">BAGHPAT</option><option value="BAHRAICH">BAHRAICH</option><option value="BAKSA">BAKSA</option><option value="BALAGHAT">BALAGHAT</option><option value="BALASORE">BALASORE</option><option value="BALLIA">BALLIA</option><option value="BALOD">BALOD</option><option value="BALODABAZAR">BALODABAZAR</option><option value="BALOTRA">BALOTRA</option><option value="BALRAMPUR">BALRAMPUR</option><option value="BALRAMPUR">BALRAMPUR</option><option value="BANASKANTHA">BANASKANTHA</option><option value="BANDA">BANDA</option><option value="BANDIPORA">BANDIPORA</option><option value="BANGALORE">BANGALORE</option><option value="BANGALORE RURAL">BANGALORE RURAL</option><option value="BANKA">BANKA</option><option value="BANKURA">BANKURA</option><option value="BANSWARA">BANSWARA</option><option value="BAPATLA">BAPATLA</option><option value="BAPATLA">BAPATLA</option><option value="BARABANKI">BARABANKI</option><option value="BARAMULLA">BARAMULLA</option><option value="BARAN">BARAN</option><option value="BAREILLY">BAREILLY</option><option value="BARGARH">BARGARH</option><option value="BARMER">BARMER</option><option value="BARNALA">BARNALA</option><option value="BARPETA">BARPETA</option><option value="BARWANI">BARWANI</option><option value="BASTAR">BASTAR</option><option value="BASTI">BASTI</option><option value="BATHINDA">BATHINDA</option><option value="BEAWAR">BEAWAR</option><option value="BEED">BEED</option><option value="BEGUSARAI">BEGUSARAI</option><option value="BELGAUM">BELGAUM</option><option value="BELLARY">BELLARY</option><option value="BEMETARA">BEMETARA</option><option value="BETUL">BETUL</option><option value="BHADRADRI KOTHAGUDEM">BHADRADRI KOTHAGUDEM</option><option value="BHADRAK">BHADRAK</option><option value="BHAGALPUR">BHAGALPUR</option><option value="BHANDARA">BHANDARA</option><option value="BHARATPUR">BHARATPUR</option><option value="BHARUCH">BHARUCH</option><option value="BHAVNAGAR">BHAVNAGAR</option><option value="BHILWARA">BHILWARA</option><option value="BHIND">BHIND</option><option value="BHIWANI">BHIWANI</option><option value="BHOJPUR">BHOJPUR</option><option value="BHOPAL">BHOPAL</option><option value="BIDAR">BIDAR</option><option value="BIJAPUR">BIJAPUR</option><option value="BIJAPUR">BIJAPUR</option><option value="BIJNOR">BIJNOR</option><option value="BIKANER">BIKANER</option><option value="BILASPUR">BILASPUR</option><option value="BILASPUR">BILASPUR</option><option value="BIRBHUM">BIRBHUM</option><option value="BISHNUPUR">BISHNUPUR</option><option value="BISWANATH">BISWANATH</option><option value="BOKARO">BOKARO</option><option value="BOLANGIR">BOLANGIR</option><option value="BONGAIGAON">BONGAIGAON</option><option value="BOTAD">BOTAD</option><option value="BOUDH">BOUDH</option><option value="BUDGAM">BUDGAM</option><option value="BULANDSHAHR">BULANDSHAHR</option><option value="BULDHANA">BULDHANA</option><option value="BUNDI">BUNDI</option><option value="BURHANPUR">BURHANPUR</option><option value="BUXAR">BUXAR</option><option value="CACHAR">CACHAR</option><option value="CHAMBA">CHAMBA</option><option value="CHAMOLI">CHAMOLI</option><option value="CHAMPAWAT">CHAMPAWAT</option><option value="CHAMPHAI">CHAMPHAI</option><option value="CHAMRAJNAGAR">CHAMRAJNAGAR</option><option value="CHANDAULI">CHANDAULI</option><option value="CHANDEL">CHANDEL</option><option value="CHANDIGARH">CHANDIGARH</option><option value="CHANDRAPUR">CHANDRAPUR</option><option value="CHANGLANG">CHANGLANG</option><option value="CHARAIDEO">CHARAIDEO</option><option value="CHARKHI DADRI">CHARKHI DADRI</option><option value="CHATRA">CHATRA</option><option value="CHENGALPATTU">CHENGALPATTU</option><option value="CHENNAI">CHENNAI</option><option value="CHHATARPUR">CHHATARPUR</option><option value="CHHINDWARA">CHHINDWARA</option><option value="CHHOTA UDEPUR">CHHOTA UDEPUR</option><option value="CHICKMAGALUR">CHICKMAGALUR</option><option value="CHIKKABALLAPURA">CHIKKABALLAPURA</option><option value="CHIRANG">CHIRANG</option><option value="CHITRADURGA">CHITRADURGA</option><option value="CHITRAKOOT">CHITRAKOOT</option><option value="CHITTOOR">CHITTOOR</option><option value="CHITTORGARH">CHITTORGARH</option><option value="CHURACHANDPUR">CHURACHANDPUR</option><option value="CHURU">CHURU</option><option value="COIMBATORE">COIMBATORE</option><option value="CUDDALORE">CUDDALORE</option><option value="CUTTACK">CUTTACK</option><option value="DAHOD">DAHOD</option><option value="DAKSHINA KANNADA">DAKSHINA KANNADA</option><option value="DAMAN">DAMAN</option><option value="DAMOH">DAMOH</option><option value="DANTEWADA">DANTEWADA</option><option value="DARBHANGA">DARBHANGA</option><option value="DARJILING">DARJILING</option><option value="DARRANG">DARRANG</option><option value="DATIA">DATIA</option><option value="DAUSA">DAUSA</option><option value="DAVANGERE">DAVANGERE</option><option value="DEEG">DEEG</option><option value="DEHRADUN">DEHRADUN</option><option value="DELHI">DELHI</option><option value="DEOGARH">DEOGARH</option><option value="DEOGHAR">DEOGHAR</option><option value="DEORIA">DEORIA</option><option value="DEVBHUMI DWARKA">DEVBHUMI DWARKA</option><option value="DEWAS">DEWAS</option><option value="DHALAI">DHALAI</option><option value="DHAMTARI">DHAMTARI</option><option value="DHANBAD">DHANBAD</option><option value="DHAR">DHAR</option><option value="DHARMAPURI">DHARMAPURI</option><option value="DHARWAD">DHARWAD</option><option value="DHEMAJI">DHEMAJI</option><option value="DHENKANAL">DHENKANAL</option><option value="DHOLPUR">DHOLPUR</option><option value="DHUBRI">DHUBRI</option><option value="DHULE">DHULE</option><option value="DIBANG VALLEY">DIBANG VALLEY</option><option value="DIBRUGARH">DIBRUGARH</option><option value="DIDWANA-KUCHAMAN">DIDWANA-KUCHAMAN</option><option value="DIMA HASAO">DIMA HASAO</option><option value="DIMAPUR">DIMAPUR</option><option value="DINDIGUL">DINDIGUL</option><option value="DINDORI">DINDORI</option><option value="DIU">DIU</option><option value="DODA">DODA</option><option value="DUDU">DUDU</option><option value="DUMKA">DUMKA</option><option value="DUNGARPUR">DUNGARPUR</option><option value="DURG">DURG</option><option value="EAST BURDWAN">EAST BURDWAN</option><option value="EAST CHAMPARAN">EAST CHAMPARAN</option><option value="EASTERN WEST KHASI HILLS DISTRICT">EASTERN WEST KHASI HILLS DISTRICT</option><option value="EAST GARO HILLS">EAST GARO HILLS</option><option value="EAST GODAVARI">EAST GODAVARI</option><option value="EAST JAINTIA HILLS">EAST JAINTIA HILLS</option><option value="EAST KAMENG">EAST KAMENG</option><option value="EAST KHASI HILLS">EAST KHASI HILLS</option><option value="EAST MIDNAPORE">EAST MIDNAPORE</option><option value="EAST SIANG">EAST SIANG</option><option value="EAST SIKKIM">EAST SIKKIM</option><option value="EAST SINGHBHUM">EAST SINGHBHUM</option><option value="ELURU">ELURU</option><option value="ELURU">ELURU</option><option value="ERNAKULAM">ERNAKULAM</option><option value="ERODE">ERODE</option><option value="ETAH">ETAH</option><option value="ETAWAH">ETAWAH</option><option value="FAIZABAD">FAIZABAD</option><option value="FARIDABAD">FARIDABAD</option><option value="FARIDKOT">FARIDKOT</option><option value="FARRUKHABAD">FARRUKHABAD</option><option value="FATEHABAD">FATEHABAD</option><option value="FATEHGARH SAHIB">FATEHGARH SAHIB</option><option value="FATEHPUR">FATEHPUR</option><option value="FAZILKA">FAZILKA</option><option value="FIROZABAD">FIROZABAD</option><option value="FIROZPUR">FIROZPUR</option><option value="GADAG">GADAG</option><option value="GADCHIROLI">GADCHIROLI</option><option value="GAJAPATI">GAJAPATI</option><option value="GANDERBAL">GANDERBAL</option><option value="GANDHINAGAR">GANDHINAGAR</option><option value="GANGANAGAR">GANGANAGAR</option><option value="GANGAPUR CITY">GANGAPUR CITY</option><option value="GANJAM">GANJAM</option><option value="GARHWA">GARHWA</option><option value="GARIABAND">GARIABAND</option><option value="GAURELLA PENDRA MARWAHI">GAURELLA PENDRA MARWAHI</option><option value="GAUTAM BUDDHA NAGAR">GAUTAM BUDDHA NAGAR</option><option value="GAYA">GAYA</option><option value="GHAZIABAD">GHAZIABAD</option><option value="GHAZIPUR">GHAZIPUR</option><option value="GIRIDIH">GIRIDIH</option><option value="GIR SOMNATH">GIR SOMNATH</option><option value="GOALPARA">GOALPARA</option><option value="GODDA">GODDA</option><option value="GOLAGHAT">GOLAGHAT</option><option value="GOMATI">GOMATI</option><option value="GONDA">GONDA</option><option value="GONDIA">GONDIA</option><option value="GOPALGANJ">GOPALGANJ</option><option value="GORAKHPUR">GORAKHPUR</option><option value="GULBARGA">GULBARGA</option><option value="GUMLA">GUMLA</option><option value="GUNA">GUNA</option><option value="GUNTUR">GUNTUR</option><option value="GURDASPUR">GURDASPUR</option><option value="GURGAON">GURGAON</option><option value="GWALIOR">GWALIOR</option><option value="HAILAKANDI">HAILAKANDI</option><option value="HAMIRPUR">HAMIRPUR</option><option value="HAMIRPUR">HAMIRPUR</option><option value="HANUMANGARH">HANUMANGARH</option><option value="HARDA">HARDA</option><option value="HARDOI">HARDOI</option><option value="HARIDWAR">HARIDWAR</option><option value="HASSAN">HASSAN</option><option value="HAVERI">HAVERI</option><option value="HAWRAH">HAWRAH</option><option value="HAZARIBAG">HAZARIBAG</option><option value="HINGOLI">HINGOLI</option><option value="HISAR">HISAR</option><option value="HOJAI">HOJAI</option><option value="HOOGHLY">HOOGHLY</option><option value="HOSHANGABAD">HOSHANGABAD</option><option value="HOSHIARPUR">HOSHIARPUR</option><option value="HYDERABAD">HYDERABAD</option><option value="IDUKKI">IDUKKI</option><option value="IMPHAL EAST">IMPHAL EAST</option><option value="IMPHAL WEST">IMPHAL WEST</option><option value="INDORE">INDORE</option><option value="JABALPUR">JABALPUR</option><option value="JAGATSINGHAPUR">JAGATSINGHAPUR</option><option value="JAGITIAL">JAGITIAL</option><option value="JAIPUR">JAIPUR</option><option value="JAIPUR RURAL">JAIPUR RURAL</option><option value="JAISALMER">JAISALMER</option><option value="JAJAPUR">JAJAPUR</option><option value="JALANDHAR">JALANDHAR</option><option value="JALAUN">JALAUN</option><option value="JALGAON">JALGAON</option><option value="JALNA">JALNA</option><option value="JALOR">JALOR</option><option value="JALPAIGURI">JALPAIGURI</option><option value="JAMMU">JAMMU</option><option value="JAMNAGAR">JAMNAGAR</option><option value="JAMSHEDPUR">JAMSHEDPUR</option><option value="JAMTARA">JAMTARA</option><option value="JAMUI">JAMUI</option><option value="JANJGIR-CHAMPA">JANJGIR-CHAMPA</option><option value="JASHPUR">JASHPUR</option><option value="JAUNPUR">JAUNPUR</option><option value="JAYASHANKAR BHUPALAPALLY">JAYASHANKAR BHUPALAPALLY</option><option value="JEHANABAD">JEHANABAD</option><option value="JHABUA">JHABUA</option><option value="JHAJJAR">JHAJJAR</option><option value="JHALAWAR">JHALAWAR</option><option value="JHANSI">JHANSI</option><option value="JHARGRAM">JHARGRAM</option><option value="JHARSUGUDA">JHARSUGUDA</option><option value="JHUNJHUNU">JHUNJHUNU</option><option value="JIND">JIND</option><option value="JIRIBAM">JIRIBAM</option><option value="JODHPUR">JODHPUR</option><option value="JODHPUR RURAL">JODHPUR RURAL</option><option value="JOGULAMBA GADWAL">JOGULAMBA GADWAL</option><option value="JORHAT">JORHAT</option><option value="JUNAGADH">JUNAGADH</option><option value="JYOTIBA PHULE NAGAR">JYOTIBA PHULE NAGAR</option><option value="KABIRDHAM">KABIRDHAM</option><option value="KAIMUR">KAIMUR</option><option value="KAITHAL">KAITHAL</option><option value="KAKCHING">KAKCHING</option><option value="KAKINADA">KAKINADA</option><option value="KALAHANDI">KALAHANDI</option><option value="KALIMPONG">KALIMPONG</option><option value="KALLAKURICHI">KALLAKURICHI</option><option value="KAMAREDDY">KAMAREDDY</option><option value="KAMJONG">KAMJONG</option><option value="KAMLE">KAMLE</option><option value="KAMRUP METROPOLITAN">KAMRUP METROPOLITAN</option><option value="KAMRUP RURAL">KAMRUP RURAL</option><option value="KANCHEEPURAM">KANCHEEPURAM</option><option value="KANDHAMAL">KANDHAMAL</option><option value="KANGPOKPI">KANGPOKPI</option><option value="KANGRA">KANGRA</option><option value="KANKER">KANKER</option><option value="KANNAUJ">KANNAUJ</option><option value="KANNIYAKUMARI">KANNIYAKUMARI</option><option value="KANNUR">KANNUR</option><option value="KANPUR">KANPUR</option><option value="KANSHIRAM NAGAR">KANSHIRAM NAGAR</option><option value="KAPURTHALA">KAPURTHALA</option><option value="KARAIKAL">KARAIKAL</option><option value="KARAULI">KARAULI</option><option value="KARBI ANGLONG">KARBI ANGLONG</option><option value="KARGIL">KARGIL</option><option value="KARIMGANJ">KARIMGANJ</option><option value="KARIM NAGAR">KARIM NAGAR</option><option value="KARNAL">KARNAL</option><option value="KARUR">KARUR</option><option value="KASARAGOD">KASARAGOD</option><option value="KATHUA">KATHUA</option><option value="KATIHAR">KATIHAR</option></select></div>
+  <div class="col-3"></div>
+</div>
+<div class="row">
+  <div class="col-1 mandatory" title="Phone No/Mobile No">Phone No/Mobile No</div>
+  <div class="col-2"><input type="text" name="phoneofsponsor_ind" id="phoneofsponsor_ind" size="40" maxlength="100" value=""></div>
+  <div class="col-3"></div>
+</div>
+<div class="row">
+  <div class="col-1 mandatory" title="Reference Name in JAPAN">Reference Name in JAPAN</div>
+  <div class="col-2"><input type="text" name="nameofsponsor_msn" id="nameofsponsor_msn" size="40" maxlength="100" value=""></div>
+  <div class="col-3"></div>
+</div>
+<div class="row">
+  <div class="col-1 mandatory" title="Address1">Address1</div>
+  <div class="col-2"><input type="text" name="add1ofsponsor_msn" id="add1ofsponsor_msn" size="40" maxlength="100" value=""></div>
+  <div class="col-3"></div>
+</div>
+<div class="row">
+  <div class="col-1" title="Address2">Address2</div>
+  <div class="col-2"><input type="text" name="add2ofsponsor_msn" id="add2ofsponsor_msn" size="40" maxlength="100" value=""></div>
+  <div class="col-3"></div>
+</div>
+<div class="row">
+  <div class="col-1 mandatory" title="Phone No/Mobile No">Phone No/Mobile No</div>
+  <div class="col-2"><input type="text" name="phoneofsponsor_msn" id="phoneofsponsor_msn" size="40" maxlength="100" value=""></div>
+  <div class="col-3"></div>
+</div>
+</div>
+<div class="row text_center" style="margin:16px 0">
+<input type="submit" class="btn btn-primary" id="continue" name="continue" value="Save and Continue">
+<input type="submit" class="btn btn-primary" id="exit" name="exit" value="Save and Temporarily Exit">
+</div>
+</div>
+</form>
+<script>
+$(function () {
+  $('.mock-date').datepicker({ dateFormat: 'dd/mm/yy', changeMonth: true, changeYear: true, yearRange: '-100:+20' });
+  $('.chosen-select').chosen({ width: '600px' });
+  function refresh() {
+    $('[data-cond-id]').each(function () {
+      var t = $(this).data('cond-type'), id = $(this).data('cond-id'), val = $(this).data('cond-value'), el = $('#' + id), on = false;
+      if (t === 'select') on = el.val() === String(val);
+      else on = el.is(':checked');
+      $(this).toggle(on);
+    });
+  }
+  $('select, input[type=radio], input[type=checkbox]').on('change click', refresh);
+  refresh();
+  $('#sameAddress_id').on('click', function () {
+    if (this.checked) { $('#perm_address1').val($('#pres_add1').val()); $('#perm_address2').val($('#pres_add2').val()); $('#perm_address3').val($('#pres_add3').val()); }
+  });
+});
+var saarcN = 1;
+function mockAddSaarc() {
+  saarcN++;
+  var s = window.__saarc, o = function (a) { return '<option value="">Select</option>' + a.map(function (x) { return '<option value="' + x + '">' + x + '</option>'; }).join(''); };
+  $('#saarc_more').append('<div class="row saarc_row"><div class="col-1"><select name="saarcCountry' + saarcN + '" id="saarcCountry' + saarcN + '">' + o(s.countries) + '</select></div><div class="col-2"><select name="saarcYear' + saarcN + '" id="saarcYear' + saarcN + '">' + o(s.years) + '</select></div><div class="col-3"><input type="text" name="saarcVisitNo' + saarcN + '" id="saarcVisitNo' + saarcN + '" size="5"></div></div>');
+}
+function mockDelSaarc() { if (saarcN > 1) { $('#saarc_more .saarc_row:last').remove(); saarcN--; } }
+</script>
+<script src="mock.js"></script>
+<script>
+var __btn = null;
+document.addEventListener('click', function (e) { if (e.target && e.target.type === 'submit') __btn = e.target; }, true);
+function mockSubmit(f, e) { e.preventDefault(); if (__btn && __btn.id === 'exit') { alert('Your application has been saved (mock).'); location.href = 'tvoa.html'; return false; }
+  MockIndia.goNext(f, 4, "OtherDetails.html"); return false; }
+</script>
+</body></html>

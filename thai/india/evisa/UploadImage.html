@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>[モック] e-Visa 申請サイト（試験用・インドの手順の形）Upload Image</title>
+<!-- 作成：当方（Claude）2026-12-09。架空のページ。ファイルはどこへも送らない -->
+<link rel="stylesheet" href="mock.css"><style>html::before{content:"【未観測・推定】このページは本物の画面を見ていません。Craft さんの手順の定義（XPath）から推定して作った架空のページです。本物と違う場合があります。値はどこへも送りません。";background:#6a1b9a}</style></head><body><br>
+<form id="UploadImage_form" onsubmit="return false"><div class="wrapper">
+<div class="pageHeader"><canvas class="mosaic" width="96" height="48"></canvas><b>e-Visa（モック）</b></div>
+<div class="pageHeading1 text_center">e-Visa Application</div>
+<div class="mock_msg">Temporary Application ID : <span id="app_id">J000000000M</span></div>
+<div class="pageHeading2">Upload Image / Passport</div>
+<div class="form_container">
+<div class="row"><div class="col-1 mandatory">Photograph (JPEG, 10KB-1MB)</div><div class="col-2"><input type="file" id="photo_file" accept=".jpg,.jpeg"></div><div class="col-3"></div></div>
+<div class="row"><div class="col-1 mandatory">Passport bio page (PDF, 10KB-300KB)</div><div class="col-2"><input type="file" id="ppt_file" accept=".pdf"></div><div class="col-3"></div></div>
+<div class="row text_center"><input type="button" class="btn btn-primary" id="upload_btn" value="Upload" onclick="alert('This is a mock site. Files are not uploaded.')"></div>
+</div></div></form>
+<script src="mock.js"></script></body></html>

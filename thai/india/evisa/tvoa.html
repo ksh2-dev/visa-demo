@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>[モック] e-Visa 申請サイト（試験用・インドの手順の形）</title>
+<!-- 作成：当方（Claude）2026-12-09。Craft さんのインド e-Visa の手順（visa_flow_detail の flow 2、153 行）が探す要素を持つ、架空の入口のページ。
+     本物の HTML・CSS・画像・スクリプトは使わない。手順の XPath に合わせて、body の子の並びだけを本物にそろえた：
+       /html/body/section[2]/div[1]/ul/li[2]/a … 2 つ目の section の「Apply here for e-visa」
+       //*[@id="prodInvestmentBanner"]/div/div/div[1]/button … 隠れているお知らせの［CLOSE］（本物も、開いたときは隠れている）
+     ロゴ・サイト名・組織名はモザイク風の絵に置き換えた。値はどこへも送らない。 -->
+<link rel="stylesheet" href="mock.css">
+</head>
+<body>
+<header class="mock-top"><canvas class="mosaic" width="96" height="48"></canvas><span class="name">e-Visa（モック）</span><canvas class="mosaic" width="160" height="24"></canvas></header>
+<marquee>This is a mock site for testing a browser extension. Nothing you enter is sent anywhere.</marquee>
+<br>
+<marquee>モックサイトです。拡張のデモのための架空のページです。</marquee>
+<br>
+<marquee>Values entered on these pages are kept only in this browser tab.</marquee>
+<br>
+<section class="bannerarea">
+  <b>e-Visa（モック）</b>
+  <ul><li>Countries/Regions who are eligible to avail eVisa</li><li>Instructions for Applicant</li><li>FAQ's</li></ul>
+</section>
+<div class="clearfix"></div>
+<section class="site-function">
+  <div class="container">
+    <ul>
+      <li><a href="#" onclick="return false;">Sample e-Visa Application</a></li>
+      <li><a href="Registration.html">Apply here for e-visa</a></li>
+      <li><a href="#" onclick="return false;">Complete Partially Filled Application Form</a></li>
+      <li><a href="#" onclick="return false;">Verify Payment/ Pay e-Visa Fee</a></li>
+      <li><a href="#" onclick="return false;">Print e-Visa Application</a></li>
+      <li><a href="#" onclick="return false;">e-Visa Status</a></li>
+    </ul>
+  </div>
+</section>
+<div class="clearfix"></div>
+<div class="tech-info" style="padding:8px 20px;font-size:12px;color:#555">Technical information：this mock works on Microsoft Edge and Google Chrome.</div>
+<div class="clearfix"></div>
+<section class="footer-logos"></section>
+<div class="clearfix"></div>
+<div id="subscribe" class="modal fade"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><button type="button" class="close">CLOSE</button></div></div></div></div>
+<div id="prodInvestmentBanner" class="modal fade"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><button type="button" class="close" onclick="document.getElementById('prodInvestmentBanner').style.display='none'">CLOSE</button></div><div class="modal-body">（モックのお知らせ）</div></div></div></div>
+<footer>モックサイト（本物ではありません）</footer>
+<script src="mock.js"></script>
+<script>sessionStorage.removeItem('mockIndiaEvisa');</script>
+</body>
+</html>
